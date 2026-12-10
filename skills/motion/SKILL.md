@@ -1,9 +1,11 @@
 ---
-name: story-stock-v2
-description: 주식 분석 보고서나 어려운 기술 개념을 한국어 쉬운 말 스크롤 스토리(단일 HTML)로 만든다. 주장 하나에 화면 전체 Canvas 2D 모션그래픽 장면 하나. v1(story-stock)과 달리 글이 아래 띠에 있지 않고, 그 박자에 봐야 할 그림 바로 옆에 붙는다. 글을 읽는 동안 그림이 멈추므로 눈이 한 곳만 따라가도 이해된다. /story-stock-v2 · $story-stock-v2 요청, "시선 한 곳만 따라가게", "위아래로 왔다 갔다 안 하게", "story-stock v2로", 주식 보고서 · 개념 설명(컴퓨터 과학 · 데이터 · 운영체제 등)을 읽기 편한 모션 스토리로 만들 때 쓴다. v1 결과물 유지 · 수정은 story-stock, 제품 화면 중심 이력은 story-html · story-html-v2, 영상은 motion-show · create-youtube.
+name: motion
+description: 주식 분석 보고서나 어려운 기술 개념을 한국어 쉬운 말 스크롤 스토리(단일 HTML)로 만든다. 주장 하나에 화면 전체 Canvas 2D 모션그래픽 장면 하나. v1(story-stock)과 달리 글이 아래 띠에 있지 않고, 그 박자에 봐야 할 그림 바로 옆에 붙는다. 글을 읽는 동안 그림이 멈추므로 눈이 한 곳만 따라가도 이해된다. /story-motion · /scroll-story:motion 요청, "story-stock-v2로", "시선 한 곳만 따라가게", "위아래로 왔다 갔다 안 하게", "story-stock v2로", 주식 보고서 · 개념 설명(컴퓨터 과학 · 데이터 · 운영체제 등)을 읽기 편한 모션 스토리로 만들 때 쓴다. 기술 주제의 위계를 게임처럼은 scroll-story:game, 레포 폴더 설명은 scroll-story:code, v1 결과물 유지 · 수정은 story-stock, 제품 화면 중심 이력은 story-html · story-html-v2, 영상은 motion-show · create-youtube.
 ---
 
-# story-stock-v2 — 눈은 한 곳만
+# scroll-story:motion — 눈은 한 곳만
+
+> 이 스킬은 [story-stock-v2](https://github.com/dearyour/story-stock-v2)를 scroll-story로 옮겨 온 것이에요. 글 안의 **v2는 이 스킬**, **v1은 story-stock**을 말해요.
 
 주장 하나를 **화면 전체 모션그래픽 한 장면**으로 그려요. 글은 그 박자에 볼 그림(시선 자리, pin) 바로 옆에 붙어요.
 글을 읽는 동안 그림은 멈추고 pin 둘레만 밝아요. 다 읽고 스크롤하면 그림이 움직이고, 움직임은 다음 박자의 pin에서 끝나요.

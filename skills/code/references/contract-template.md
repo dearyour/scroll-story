@@ -9,7 +9,7 @@
 # 장면 계약 — <페이지 이름>
 
 폴더: `<작업 폴더>` (이하 `.`)
-스킬: story-stock-data (`<skill-dir>/SKILL.md`, `references/folder-story.md` · `gaze.md` · `writing.md`). **먼저 넷 다 읽어요.**
+스킬: scroll-story:code (`<skill-dir>/SKILL.md`, `references/folder-story.md` · `gaze.md` · `writing.md`). **먼저 넷 다 읽어요.**
 예시: `src/scenes/01-open.js`(리드가 만든 첫 장면, 검사 통과). 완성본 참고: 스킬 스타터의 `src/scenes/`(스프링 29장면).
 
 ## 읽는 사람

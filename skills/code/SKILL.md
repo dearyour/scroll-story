@@ -1,9 +1,9 @@
 ---
-name: story-stock-data
-description: 레포 폴더 구조를 처음 보는 개발자에게 설명하는 스크롤 스토리(단일 HTML)를 만든다. 백엔드(스프링 · 장고 · FastAPI · NestJS) · 파이썬 데이터 파이프라인 · 인프라(Terraform · Kubernetes · CI) 어떤 스택이든, 주인공 하나(요청 한 통 · 데이터 한 줄 · 배포 한 번)가 폴더를 위에서 아래로 한 층씩 내려가며 어느 폴더에 무엇이 있고 어디부터 읽는지, 실제 코드문과 표시(어노테이션 · 데코레이터 · 설정 키) · 줄임말의 뜻을 그림으로 보여 준다. story-stock-v2 엔진(글이 그림 옆에 붙고 읽는 동안 그림이 멈춤) 위에 레포 설명용 세계 도구(폴더 트리 · 코드 카드 · 표시 알약 · 터미널 · DB)를 얹은 판. /story-stock-data · $story-stock-data 요청, "이 레포 폴더 구조 설명해 줘", "처음 보는 사람이 읽게", "spring-layers처럼", "어디 폴더에 뭐가 있고 어디부터 읽는지", "어노테이션 · 데코레이터 뜻까지"에 쓴다. 주식 보고서 · 일반 개념 설명은 story-stock-v2, 제품 화면 중심 이력은 story-html-v2.
+name: code
+description: 레포 폴더 구조를 처음 보는 개발자에게 설명하는 스크롤 스토리(단일 HTML)를 만든다. 백엔드(스프링 · 장고 · FastAPI · NestJS) · 파이썬 데이터 파이프라인 · 인프라(Terraform · Kubernetes · CI) 어떤 스택이든, 주인공 하나(요청 한 통 · 데이터 한 줄 · 배포 한 번)가 폴더를 위에서 아래로 한 층씩 내려가며 어느 폴더에 무엇이 있고 어디부터 읽는지, 실제 코드문과 표시(어노테이션 · 데코레이터 · 설정 키) · 줄임말의 뜻을 그림으로 보여 준다. scroll-story:motion 엔진(글이 그림 옆에 붙고 읽는 동안 그림이 멈춤) 위에 레포 설명용 세계 도구(폴더 트리 · 코드 카드 · 표시 알약 · 터미널 · DB)를 얹은 판. /story-code · /scroll-story:code 요청, "이 레포 폴더 구조 설명해 줘", "처음 보는 사람이 읽게", "spring-layers처럼", "어디 폴더에 뭐가 있고 어디부터 읽는지", "어노테이션 · 데코레이터 뜻까지"에 쓴다. 주식 보고서 · 일반 개념 설명은 scroll-story:motion, 기술 주제의 위계를 게임처럼은 scroll-story:game, 제품 화면 중심 이력은 story-html-v2.
 ---
 
-# story-stock-data — 레포 폴더를 한 층씩 내려가는 이야기
+# scroll-story:code — 레포 폴더를 한 층씩 내려가는 이야기
 
 처음 보는 레포를 열면 폴더가 수십 개예요. 어디부터 읽을지, `@Service` 같은 표시가 무슨 뜻인지 몰라요.
 이 스킬은 **주인공 하나**(프론트가 보낸 요청 한 통 · 데이터 한 줄 · 배포 한 번)가 레포 폴더를 **위에서 아래로 한 층씩 내려가는** 이야기로 만들어요.
@@ -12,7 +12,7 @@ description: 레포 폴더 구조를 처음 보는 개발자에게 설명하는 
 첫 예시는 스프링 백엔드예요(가상 레포 `cafe-api`, 29장면). 스타터에 장면 29개가 전부 들어 있어요.
 다른 스택이면 트리 · 층 · 코드만 바꾸면 돼요([references/folder-story.md](references/folder-story.md)에 스택별 표가 있어요).
 
-- 엔진 · 글 문법(시선 한 점): [references/gaze.md](references/gaze.md) — story-stock-v2와 같아요. **장면을 짜기 전에 먼저 읽어요.**
+- 엔진 · 글 문법(시선 한 점): [references/gaze.md](references/gaze.md) — motion(scroll-story:motion)과 같아요. **장면을 짜기 전에 먼저 읽어요.**
 - 말투: [references/writing.md](references/writing.md) — 문장 규칙이 디자인 규칙보다 먼저예요.
 - 레포 이야기 틀 · 스택별 매핑 · 장면 유형: [references/folder-story.md](references/folder-story.md).
 - 장면을 여러 에이전트에 나눌 때: [references/contract-template.md](references/contract-template.md). 채운 예: [assets/starter/CONTRACT.md](assets/starter/CONTRACT.md).
@@ -25,7 +25,7 @@ description: 레포 폴더 구조를 처음 보는 개발자에게 설명하는 
 - **직업 비유를 쓰지 않아요.** "컨트롤러는 라우터 같은 거예요" 식으로 빗대지 않아요. 대신 읽는 사람이 실제로 만나는 접점만 그대로 적어요(프론트 개발자면 CORS 에러 · 201 · 400 응답 모양 · 응답은 바로 오고 알림은 늦게).
 - 다 쓰면 writing.md의 grep 세 줄을 0으로 만들고, 글만 처음부터 끝까지 소리 내어 읽어요.
 
-## 글 규칙 (v2와 같음)
+## 글 규칙 (motion과 같음)
 
 - 한 박자에 한 문장. 글은 크게(데스크톱 24–38px · 모바일 21px), 세 줄(약 60자)을 넘지 않아요. 넘으면 박자를 나눠요.
 - 글 속 낱말 = 그림 라벨. 글이 "커넥션 풀"이면 라벨도 "커넥션 풀"이에요.

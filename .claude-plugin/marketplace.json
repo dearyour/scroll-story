@@ -1,0 +1,34 @@
+{
+  "name": "scroll-story",
+  "owner": {
+    "name": "dearyour",
+    "url": "https://github.com/dearyour"
+  },
+  "metadata": {
+    "description": "scroll-story — scrollytelling skills where text sits next to the picture it explains (motion · game · code)"
+  },
+  "plugins": [
+    {
+      "name": "scroll-story",
+      "source": "./",
+      "description": "Three scroll-story skills on one gaze engine: motion (stock reports and concepts as motion graphics), game (technical topics as a defense game), code (a repository's folders, one layer at a time).",
+      "version": "0.1.0",
+      "author": {
+        "name": "dearyour"
+      },
+      "homepage": "https://github.com/dearyour/scroll-story",
+      "repository": "https://github.com/dearyour/scroll-story",
+      "license": "MIT",
+      "category": "design",
+      "keywords": [
+        "skill",
+        "html",
+        "scroll",
+        "scrollytelling",
+        "motion",
+        "game",
+        "codebase"
+      ]
+    }
+  ]
+}
