@@ -90,10 +90,11 @@ scroll-story/
 
 | 옛 레포 | 옮겨 온 판 | 새 이름 |
 |---|---|---|
-| [story-stock-v2](https://github.com/dearyour/story-stock-v2) | 0.2.0 (`499dbf7`) | `scroll-story:motion` |
+| [story-stock-v2](https://github.com/dearyour/story-stock-v2) | 0.2.0 (`499dbf7`) + PR 1번 | `scroll-story:motion` |
 | [story-game](https://github.com/dearyour/story-game) | 0.1.0 (`4fbb755`) | `scroll-story:game` |
 | [story-stock-data](https://github.com/dearyour/story-stock-data) | 0.1.0 (`f512e6b`) | `scroll-story:code` |
 
+- motion에는 김민아님이 story-stock-v2에 올린 PR 1번(스킬 문서 중복 정리와 규칙 충돌 수정)이 커밋 그대로 들어 있어요. game · code에도 같은 정리를 맞춰 옮겼어요. 고맙습니다.
 - 옛 플러그인과 함께 깔려 있으면 같은 일을 하는 스킬이 둘씩 보여요. 설치 스크립트가 알려 주고, 정리는 `claude plugin uninstall story-game@story-game`처럼 해요.
 - 옛 설치 스크립트가 만든 `/story-game` 별칭은 새 스킬을 가리키도록 바꿔요. 직접 만든 같은 이름의 파일은 건드리지 않아요.
 

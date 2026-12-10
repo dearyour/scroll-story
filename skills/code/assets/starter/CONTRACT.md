@@ -44,7 +44,7 @@
 - `g.m`(모바일)은 따로 배치해요: 세로로 쌓고, 라벨은 안쪽 정렬, 가로 넘침 없이.
 - `Engine.reduce`면 박자마다 완성 상태를 그리고 떨림 · 맥박을 멈춰요(`g.t`는 0).
 - `draw`는 같은 박자에서 여러 번 불려요(글 자리 계산). 바깥 상태를 바꾸지 않아요.
-- 공용 파일(`src/app.js` · `boot.js` · `base.css` · `app.css` · `data.js` · `build.mjs` · `notes/`)은 고치지 않아요. 도우미가 필요하면 자기 파일 안에 만들어요.
+- 공용 파일(`src/app.js` · `boot.js` · `base.css` · `app.css` · `data.js` · `build.mjs` · `notes/`)은 고치지 않아요. 도우미가 필요하면 자기 파일 안에 만들어요. 공용 도구나 값이 더 필요하면 보고에 적어요(리드가 더해요).
 
 ## 도구 (src/app.js)
 
@@ -73,8 +73,8 @@
 ## 빌드 · 검사
 
 ```bash
-cd ~/Documents/new-html/projects/2026-12-08-spring-layers-story
-node build.mjs --scenes=07,08 --out=dist/<이름>.html     # 자기 장면만
+cd <작업 폴더>
+node build.mjs --scenes=07,08 --out=dist/<이름>.html     # 자기 장면만(검사용, 마지막에 리드가 지워요)
 # 정적 서버는 리드가 띄워 둠: http://localhost:8791/<이름>.html (꺼져 있으면: cd dist && python3 -m http.server 8791 &)
 OUT=<검사 결과 폴더>/<이름>   # 작업 폴더 밖 임시 폴더(예: scratchpad)
 GAZE=1 node check.mjs http://localhost:8791/<이름>.html $OUT-1440 1440 900 "s07:0.02,0.31,0.35,0.64,0.68,0.98;…"
@@ -87,13 +87,18 @@ REDUCE=1 node check.mjs http://localhost:8791/<이름>.html $OUT-reduce 1280 720
 - 통과 기준: 오류 0(파비콘 404 하나는 무시), `gazeWarn` 0, 가로 넘침 0.
 - **`_sheet.png`를 Read로 직접 열어 봐요.** 숫자만 보고 끝내지 않아요. 라벨 겹침 · 화면 밖으로 나간 라벨 · 반쯤 잘린 그림 · 글이 코드 위에 앉은 곳을 고쳐요.
 - 말투 grep(글은 노트에 있으니 캔버스 라벨만): `grep -nE "것입니다|습니다|입니다|합니다" src/scenes/NN-*.js` → 0.
+- `dist/<이름>.html`은 자기 장면만 잠깐 보는 검사용 페이지예요. 마지막에 리드가 지우고, 최종 페이지는 리드가 만드는 `dist/index.html` 하나예요.
 - `dist/index.html`이나 다른 에이전트 파일을 건드리지 않아요.
 
 ## 보고 (짧게)
 
+코드는 보고에 붙이지 않아요. 아래 셋만 적어요.
+
 1. 만든 파일과 장면마다 시그니처 움직임 한 줄씩.
 2. 네 가지 검사 결과(오류 · gazeWarn 수).
-3. 글과 그림이 안 맞아 리드가 고쳐야 할 문장이 있으면 그 문장과 이유.
+3. 리드가 고칠 것: 글과 그림이 안 맞는 문장과 그 이유, 공용 파일에 더해야 할 도구 · 값.
+
+리드가 고칠 곳을 다시 보내면 자기 장면 파일에서 바뀐 곳만 고쳐요(파일을 통째로 다시 쓰지 않아요). 같은 검사를 다시 돌리고 같은 모양으로 짧게 보고해요.
 
 ## 나눔
 
