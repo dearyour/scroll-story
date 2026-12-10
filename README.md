@@ -70,9 +70,9 @@ scroll-story/
 │   ├── plugin.json         플러그인 이름(scroll-story) · 버전
 │   └── marketplace.json    이 레포가 곧 마켓플레이스(source "./")
 ├── skills/
-│   ├── motion/             ← story-stock-v2
-│   ├── game/               ← story-game
-│   └── code/               ← story-stock-data
+│   ├── motion/             /story-motion
+│   ├── game/               /story-game
+│   └── code/               /story-code
 │       ├── SKILL.md        스킬 본문(Claude가 읽는 지침)
 │       ├── references/     자세한 문법 · 말투 · 세계 규칙
 │       ├── assets/starter/ 예시 장면이 다 들어 있는 출발점(빌드 · 검사 도구 포함)

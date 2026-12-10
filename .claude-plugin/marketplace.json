@@ -12,7 +12,7 @@
       "name": "scroll-story",
       "source": "./",
       "description": "Three scroll-story skills on one gaze engine: motion (stock reports and concepts as motion graphics), game (technical topics as a defense game), code (a repository's folders, one layer at a time).",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "author": {
         "name": "dearyour"
       },
