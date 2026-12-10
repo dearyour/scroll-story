@@ -50,9 +50,9 @@ description: 레포 폴더 구조를 처음 보는 개발자에게 설명하는 
 6. **장면 `src/scenes/NN-이름.js`.** `scene({ id, len, ...T("sNN", [at…], [hold…]), draw(g, p, bi) })`. 박자의 pin 이름마다 `g.mark`를 조건 없이 매번 불러요. 코드 줄에 pin을 둘 때는 `W.code(...)`가 돌려주는 `lines[i].cy`를 써요. 장면이 7개 이상이면 아래 "장면 작성 나누기"대로 에이전트에 나눠요.
 7. **검사.** `node spec.mjs` → `check-spec.txt`. `GAZE=1 node check.mjs <url> <out> 1440 900 "$(cat check-spec.txt)"`를 1440×900 · 2000×1000 · 390×844에서, `REDUCE=1 … 1280 720 "$(node spec.mjs --end >/dev/null; cat check-spec.txt)"`로 동작 줄이기까지. 오류 0(파비콘 404 제외) · `gazeWarn` 0 · 가로 넘침 0. **접촉 시트를 직접 열어 봐요.** 말투 grep 0.
 8. **빌드 · 게시.** `node build.mjs --publish=<정적 폴더>/<이름>.html`. 커밋은 사용자가 요청할 때만.
-9. **정리.** 마지막 `dist/index.html`이 검사를 다 통과하면 `dist`에는 `index.html` 하나만 남겨요. 나눠 맡은 에이전트가 만든 조각(`a.html` · `lead.html` · `agent-a.html` 같은 것)은 지워요.
+9. **정리.** 마지막 결과물 `dist/<작업 폴더 이름>.html`이 검사를 다 통과하면 `dist`에는 그 파일 하나만 남겨요. 나눠 맡은 에이전트가 만든 조각(`a.html` · `lead.html` · `agent-a.html` 같은 것)은 지워요.
    ```bash
-   find dist -type f ! -name index.html -delete
+   find dist -type f ! -name "$(basename "$PWD").html" -delete
    ```
 
 ## 장면 작성 나누기 (컨텍스트 아끼기)

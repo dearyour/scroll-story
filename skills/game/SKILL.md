@@ -49,11 +49,11 @@ motion(scroll-story:motion)과 다른 곳은 그림이에요. 선 도면 대신 
    - `src/page.html`: 제목 · 설명.
 4. **장면.** `src/scenes/NN-이름.js` 하나에 장면 하나. 아래 「장면 문법」을 따라요. 스타터 장면을 종류별 본보기로 써요(웨이브 04 · 해금 05 · 중간 보스 06 · 패널 장면 09 · 최종 보스 16 · 결과 17).
    장면이 많으면 아래 「장면 작성 나누기」대로 서브에이전트에게 나눠 맡겨요.
-5. **빌드.** `node build.mjs` → `dist/index.html`(CSS · JS 내장 단일 HTML). `--publish=<경로.html>`로 복사해요.
+5. **빌드.** `node build.mjs` → `dist/<작업 폴더 이름>.html`(CSS · JS 내장 단일 HTML). 파일 이름이 작업 폴더 이름을 따라가요. `index.html`이 필요하면 `--out=dist/index.html`을 줘요. `--publish=<경로.html>`로 복사해요.
 6. **검사.** 아래 「검사」의 여섯 가지를 모두 돌려 시선 경고 0 · 오류 0을 확인하고, 접촉 시트를 직접 열어 봐요.
-7. **정리.** 마지막 `dist/index.html`이 검사를 다 통과하면 `dist`에는 `index.html` 하나만 남겨요. 나눠 맡은 에이전트가 만든 조각(`a.html` · `lead.html` · `agent-a.html` 같은 것)은 지워요.
+7. **정리.** 마지막 결과물 `dist/<작업 폴더 이름>.html`이 검사를 다 통과하면 `dist`에는 그 파일 하나만 남겨요. 나눠 맡은 에이전트가 만든 조각(`a.html` · `lead.html` · `agent-a.html` 같은 것)은 지워요.
    ```bash
-   find dist -type f ! -name index.html -delete
+   find dist -type f ! -name "$(basename "$PWD").html" -delete
    ```
 
 장면 수는 15 ~ 20개가 알맞아요. 사고 하나에 장면 하나, 박자 3 ~ 5개. 장면 길이 `len`은 박자 2개 240 · 3개 300 · 4개 400 · 5개 460쯤이에요.
@@ -112,7 +112,7 @@ scene({
 ## 검사
 
 ```bash
-U=http://localhost:<포트>/index.html          # dist/에서 python3 -m http.server
+U=http://localhost:<포트>/<작업 폴더 이름>.html   # dist/에서 python3 -m http.server
 node check.mjs $U check/d  1440 900  "$(node spec.mjs --mode=both)"
 node check.mjs $U check/m  390  844  "$(node spec.mjs --mode=both)"
 node check.mjs $U check/s  1280 720  "$(node spec.mjs --mode=end)"
