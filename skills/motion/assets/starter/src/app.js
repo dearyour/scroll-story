@@ -1,7 +1,8 @@
-/* 장면 런타임 — 주장 하나 = 화면 전체를 쓰는 캔버스 장면 하나. 그림은 진행률 p(스크롤)의 함수로 그리고,
+/* 장면 런타임 — 장면 하나 = 화면 전체 캔버스. 그림은 진행률 p(스크롤)의 함수로 그리고,
    시간(Engine.t)은 떨림 · 입자 같은 배경 생명에만 쓴다(동작 줄이기에서는 멈춘다).
-   캡션은 쉬운 말 한두 문장 + 그 아래 원문 인용. 숫자는 data.js, 문장은 CLAIMS(claims.js)에서만 읽는다.
-   장면 정의는 scenes.js(scene({...}) 호출), 더 많은 장면 레시피는 스킬의 references/scene-library.js. */
+   글은 박자마다 시선 자리(g.mark) 옆에 boot.js가 붙인다. 장면은 src/scenes/NN-이름.js 파일 하나에 하나.
+   세계(네트워크): 주인공은 주문 한 줄(주황 알약). 노트북 → 공유기 → 라우터 → 서버로 건너간다.
+   색: 노트북 · 사람 쪽 ink, 서버 민트(cpu), DNS 노랑(disk), 라우터 · 길 보라(net), 패킷 주황(row), 자물쇠 · 인증서 amber, 실패 빨강(bad). */
 
 const C_ = {
   c: "#ff9466", // Claude
@@ -15,7 +16,21 @@ const C_ = {
   amber: "#ffc24a",
   bull: "#ffd166",
   bear: "#ff5a6e",
+  row: "#ff9a4d", // 주인공: 주문 한 줄
+  cpu: "#5fe3b0",
+  ram: "#7aa8ff",
+  disk: "#ffd166",
+  net: "#c49bff",
+  bad: "#ff5a6e",
+  dim: "rgba(243,239,228,0.06)",
+  client: "#f3efe4",
+  server: "#5fe3b0",
+  dns: "#ffd166",
+  router: "#c49bff",
+  lock: "#ffc24a",
 };
+/* HUD 장 칩 이름(장면의 ch = 1부터) */
+const CH_NAMES = ["주소", "연결", "계층", "HTTP", "보안", "실무"];
 const SANS = '"Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", sans-serif';
 const MONO = '"JetBrains Mono", ui-monospace, Menlo, monospace';
 const RUNC = { claude: C_.c, gpt: C_.g };
@@ -205,6 +220,72 @@ function chart(rect, d0, d1, v0, v1) {
 }
 const lineLabel = (g, txt, x, y, color, o = {}) =>
   D.text(g, txt, x, y - 8, { px: o.px ?? (g.m ? 13 : 15), w: 700, fam: "mono", color, align: o.align ?? "right", stroke: 5, ...o });
+
+/* ── 이 이야기의 세계 도구 ── */
+const ROW = { date: "2026-12-08", menu: "아메리카노", won: "4,500" };
+const W = {
+  /** 주인공 주문 한 줄. (x, y) = 가운데. o.s 크기 배율, o.alpha, o.text 바꿔 쓰기. 돌려주는 값: { x, y, w, h } 상자. */
+  row(g, x, y, o = {}) {
+    const s = (o.s ?? 1) * (g.m ? 0.82 : 1);
+    const txt = o.text ?? `${ROW.date}  ${ROW.menu}  ${ROW.won}`;
+    const c = g.ctx;
+    c.save();
+    D.font(g, 15 * s, 700, MONO);
+    const tw = c.measureText(txt).width;
+    c.restore();
+    const w = tw + 34 * s;
+    const h = 34 * s;
+    D.rect(g, x - w / 2, y - h / 2, w, h, { color: "rgba(255,154,77,0.14)", stroke: o.color ?? C_.row, sw: 1.5, r: h / 2, alpha: o.alpha ?? 1, glow: o.glow ?? 18 });
+    D.text(g, txt, x, y + 5 * s, { px: 15 * s, w: 700, fam: "mono", color: o.color ?? C_.row, align: "center", alpha: o.alpha ?? 1 });
+    return { x: x - w / 2, y: y - h / 2, w, h };
+  },
+  /** 부품 상자(CPU · 메모리 · 디스크 · 네트워크). 이름은 상자 안 왼쪽 위. */
+  box(g, x, y, w, h, name, color, o = {}) {
+    const a = o.alpha ?? 1;
+    D.rect(g, x, y, w, h, { color: o.fill ?? "rgba(243,239,228,0.025)", stroke: color, sw: o.sw ?? 1.5, r: o.r ?? 14, alpha: a, glow: o.glow ?? 0 });
+    if (name) D.text(g, name, x + 14, y + 24, { px: o.px ?? 15, w: 800, color, alpha: a });
+  },
+  /** 비트 칸 한 줄. bits = "0101…" 문자열. (x, y) = 왼쪽 위. 칸 크기 o.cell. 켜진 칸(1)은 밝게. */
+  bits(g, bits, x, y, o = {}) {
+    const cs = o.cell ?? (g.m ? 20 : 30);
+    const gap = o.gap ?? 4;
+    [...bits].forEach((b, i) => {
+      const on = b === "1";
+      const cx = x + i * (cs + gap);
+      const k = o.k == null ? 1 : clamp(o.k * bits.length - i);
+      D.rect(g, cx, y, cs, cs, { color: on ? (o.color ?? C_.row) : "rgba(243,239,228,0.05)", stroke: on ? (o.color ?? C_.row) : C_.line2, r: 4, alpha: (o.alpha ?? 1) * k, glow: on ? 10 : 0 });
+      D.text(g, b, cx + cs / 2, y + cs / 2 + 5, { px: cs * 0.5, w: 800, fam: "mono", color: on ? "#1a1207" : C_.ink3, align: "center", alpha: (o.alpha ?? 1) * k });
+    });
+    return bits.length * (cs + gap) - gap;
+  },
+  /** 컴퓨터 한 대(노트북 · 서버 · 라우터 …). (x, y) = 가운데. 이름은 아래, 주소(o.addr)는 그 아래 mono. 돌려주는 값: 상자. */
+  host(g, x, y, name, color, o = {}) {
+    const w = o.w ?? (g.m ? 92 : 120);
+    const h = o.h ?? (g.m ? 62 : 78);
+    const a = o.alpha ?? 1;
+    D.rect(g, x - w / 2, y - h / 2, w, h, { color: "rgba(243,239,228,0.035)", stroke: color, sw: 1.6, r: 12, alpha: a, glow: o.glow ?? 0 });
+    for (let i = 0; i < 3; i++) D.line(g, x - w / 2 + 14, y - h / 2 + 16 + i * 10, x - w / 2 + 14 + (w - 28) * (i === 2 ? 0.5 : 1), y - h / 2 + 16 + i * 10, { color, alpha: 0.35 * a });
+    D.dot(g, x + w / 2 - 14, y + h / 2 - 14, 4, { color, alpha: a, glow: 8 });
+    if (name) D.text(g, name, x, y + h / 2 + 22, { px: g.m ? 14 : 16, w: 800, color, align: "center", alpha: a });
+    if (o.addr) D.text(g, o.addr, x, y + h / 2 + (g.m ? 40 : 42), { px: g.m ? 13 : 14, w: 700, fam: "mono", color: C_.ink2, align: "center", alpha: a });
+    return { x: x - w / 2, y: y - h / 2, w, h };
+  },
+  /** 패킷 한 조각. (x, y) = 가운데. o.label 짧은 글, o.head 머리표 색 띠를 왼쪽에. */
+  packet(g, x, y, o = {}) {
+    const s = o.s ?? 1;
+    const w = (o.w ?? 54) * s;
+    const h = 22 * s;
+    const a = o.alpha ?? 1;
+    const col = o.color ?? C_.row;
+    D.rect(g, x - w / 2, y - h / 2, w, h, { color: "rgba(255,154,77,0.16)", stroke: col, sw: 1.2, r: 5, alpha: a, glow: o.glow ?? 8 });
+    if (o.head) D.rect(g, x - w / 2, y - h / 2, 9 * s, h, { color: o.head, r: 4, alpha: a });
+    if (o.label) D.text(g, o.label, x + (o.head ? 4 * s : 0), y + 5 * s, { px: 12 * s, w: 700, fam: "mono", color: col, align: "center", alpha: a });
+  },
+  /** 장면 큰 제목 한 줄(장면 이름과 같은 말). 왼쪽 위 HUD 아래. */
+  title(g, s, o = {}) {
+    D.text(g, s, g.G.x, g.G.y + (g.m ? 8 : 14), { px: g.m ? 15 : 17, w: 800, color: C_.ink3, alpha: o.alpha ?? 1, base: "top" });
+  },
+};
 
 /* ── 장면 정의 ── */
 const SCENES = [];

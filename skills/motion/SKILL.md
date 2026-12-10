@@ -20,8 +20,16 @@ description: 주식 분석 보고서나 어려운 기술 개념을 한국어 쉬
 | [references/scene-library.js](references/scene-library.js) | 주식 보고서에서 레시피를 가져다 쓸 때만. 60KB라 통째로 읽지 말고, 필요한 장면 id를 grep으로 찾아 그 부분만 읽어요. v1 코드라 `g.mark`가 없어요. 박자마다 pin을 더해요. |
 | [references/tradingagents.md](references/tradingagents.md) | TradingAgents로 보고서를 새로 만들 때만 |
 
-출발점은 [assets/starter/](assets/starter/)예요. v1 예시(SNDK 보고서 두 편, 6장면)에 시선 엔진을 넣은 판이에요.
-`src/report.js` · `src/claims.js` · `reports/`는 예시 데이터라 열어 볼 필요가 없어요.
+## 출발점
+
+자료에 맞는 출발점 하나를 통째로 복사해서 써요.
+
+| 출발점 | 언제 | 들어 있는 것 |
+| --- | --- | --- |
+| [assets/starter/](assets/starter/) | 개념 설명(보고서 없음) | 「네트워크」 21장면. 글 원장 `notes/source.md`, 장면 파일 하나에 장면 하나(`src/scenes/NN-이름.js`), 나눠 맡길 때 쓰는 계약서 `CONTRACT.md` |
+| [assets/starter-report/](assets/starter-report/) | 주식 보고서 | SNDK 보고서 두 편, 6장면(`src/scenes.js` 한 파일). 번역 `export.mjs`, 인용 · 숫자 검증 `verify-quotes.mjs` · `verify-numbers.mjs` |
+
+`starter-report`의 `src/report.js` · `src/claims.js` · `reports/`는 예시 데이터라 열어 볼 필요가 없어요.
 
 ## 말투 (가장 중요한 규칙)
 
@@ -32,7 +40,7 @@ description: 주식 분석 보고서나 어려운 기술 개념을 한국어 쉬
 
 글 크기 · 한 박자 한 문장 · 글을 흐리게 하지 않기는 gaze.md에 있어요. 여기에는 gaze.md에 없는 것만 적어요.
 
-- **세 줄을 넘지 않아요**(약 60자). 넘으면 박자를 나눠요. 글자를 줄이지 않아요.
+- **세 줄을 넘지 않아요**(약 60자). 넘으면 박자를 나눠요. 글자를 줄이지 않아요. 개념 설명 출발점에서는 62자를 넘는 글을 `node text.mjs`가 알려 줘요.
 - **글 속 낱말 = 그림 라벨.** 글에 "캐시"라고 쓰면 그림 라벨도 "캐시"예요. 같은 것에 다른 이름을 붙이지 않아요.
 - 태그(`tag`)는 짧게 써요. 누가 말했는지(보고서) 또는 장 이름(설명 노트)을 넣어요. 글 위 작은 한 줄로 붙어요.
 
@@ -41,21 +49,25 @@ description: 주식 분석 보고서나 어려운 기술 개념을 한국어 쉬
 1. **자료를 끝까지 읽어요.**
    - 보고서: 에이전트별 파일을 모두 읽어요(요약본만 보지 않아요). 두 편이면 같은 질문이었는지 확인해요(종목 · 기준일 · 분석가 구성 · 토론 라운드 · 데이터 벤더).
    - 개념 설명(보고서 없음): 직접 사실 노트를 써요. 장면마다 사실 몇 줄 + 쉬운 말. 화면 예시 값(파일 크기 · 시간 · 개수)은 노트 한 곳에 모아 그 값만 써요.
-2. **출발점 복사.** `cp -R <skill>/assets/starter <작업 폴더>`. 스킬 안의 starter는 고치지 않아요.
+2. **출발점 복사.** 스킬 안의 출발점은 고치지 않아요.
+   - 개념 설명: `cp -R <skill>/assets/starter <작업 폴더>`
+   - 보고서: `cp -R <skill>/assets/starter-report <작업 폴더>`
 3. **데이터.**
-   - 보고서: `stock.config.mjs` → `node export.mjs`(번역 · `src/report.js`) → 주장 원장 `src/claims.js` → 그림 숫자 `src/data.js`.
-   - 개념 설명: 노트와 `src/data.js`만 써요. 복사한 작업 폴더에서 보고서용 파일을 지워요.
-     ```bash
-     rm -rf reports src/claims.js src/report.js src/chapters export.mjs stock.config.mjs translate.dict.mjs verify-*.mjs
-     ```
-     `page.html`에서 HUD 범례(Claude · GPT), 「원문」 버튼, `<!--ch-read-->` 부록 칸을 빼요. 이 파일들이 없어도 빌드돼요.
-4. **장면(`src/scenes.js`).** 문법은 gaze.md를 따라요. 나눠 쓰는 방법은 아래 "장면 작성 나누기"에 있어요.
+   - 보고서(`starter-report`): `stock.config.mjs` → `node export.mjs`(번역 · `src/report.js`) → 주장 원장 `src/claims.js` → 그림 숫자 `src/data.js`.
+   - 개념 설명(`starter`): 글 원장 `notes/source.md`를 새 이야기로 바꿔 써요. `## sNN · chN · 장면 이름` 아래 `- pin | 글` 한 줄이 박자 하나예요. 맨 아래 「화면 숫자」에는 캔버스에 찍을 값을 모아 둬요.
+     `node text.mjs`가 노트를 `src/data.js`로 옮겨요. `data.js`는 직접 고치지 않아요(다시 돌리면 덮여요).
+     장 이름 `CH_NAMES`, 색 `C_`, 주인공 같은 세계 도구 `W`는 `src/app.js`에서 바꾸고, 제목과 설명은 `src/page.html`에서 바꿔요.
+4. **장면.** 문법은 gaze.md를 따라요. 나눠 쓰는 방법은 아래 "장면 작성 나누기"에 있어요.
+   - 개념 설명: 복사해 온 예시 장면(`src/scenes/*.js`)은 지우고, 장면 하나를 `src/scenes/NN-이름.js` 파일 하나에 새로 써요. 문법과 연출 수준은 스킬 안의 `assets/starter/src/scenes/`를 열어 봐요.
+     글은 노트에서 꺼내요. `scene({ id: "s05", len: 300, ...T("s05", [0, 0.34, 0.68]), draw(g, p, bi) { … } })`처럼 써요. `at` 개수가 노트의 박자 수와 다르면 `T`가 오류를 내요.
+   - 보고서: `src/scenes.js` 한 파일에 써요. 레시피는 scenes.md에 있어요.
    - **장면마다 할 수 있는 가장 극단의 연출을 찾아요.** 엔진은 바닥이에요. 천장 예시는 gaze.md 끝에 있어요.
 5. **검사.**
    - 보고서면 `node verify-quotes.mjs` · `node verify-numbers.mjs`가 둘 다 통과해야 해요.
    - 말투 grep 세 줄이 0이어야 해요.
 6. **빌드 · 게시.** `node build.mjs`로 `dist/<작업 폴더 이름>.html`(CSS · JS 내장 단일 HTML)을 만들어요. 파일 이름이 작업 폴더 이름을 따라가요. 예전처럼 `index.html`이 필요하면 `--out=dist/index.html`을 줘요. `--publish=<경로.html>`로 정적 폴더에 복사해요.
 7. **브라우저 검증.** `GAZE=1 node check.mjs <url> <out> 1440 900 "s-open:0.05,0.6;…"`.
+   - 개념 설명 출발점에서는 `node spec.mjs`가 장면 파일의 박자에서 촬영 지점을 만들어 `check-spec.txt`에 적어요. 마지막 인자로 `"$(cat check-spec.txt)"`를 넘겨요. 동작 줄이기 검사에는 박자 끝만 찍는 `node spec.mjs --end`를 써요.
    - 크기: 1440×900 · 1280×720 · 390×844, 그리고 `REDUCE=1`.
    - 박자마다 **읽기 구간(박자 시작 직후)과 보기 구간 끝** 두 곳을 찍어요.
    - 출력의 `gaze` 경고가 0이어야 해요. 경고가 나오면 그림을 옮겨요.
@@ -68,16 +80,19 @@ description: 주식 분석 보고서나 어려운 기술 개념을 한국어 쉬
 ## 장면 작성 나누기 (컨텍스트 아끼기)
 
 장면 코드는 결과물 그 자체라 양을 줄이지 않아요. 대신 메인 세션에 코드가 쌓이지 않게 나눠요.
+개념 설명 출발점(`assets/starter/`)이 이 방식대로 짜여 있어요. 「네트워크」 21장면은 서브에이전트 여섯이 나눠 썼어요.
 
-1. **메인 세션이 먼저 쓰는 것:** 사실 노트, `src/data.js`, 공용 도구 `src/parts/10-kit.js`(색 · 표 · 상자 · 화면 영역 같은 도우미), 장면 목록(장마다 id · 박자 · pin 이름 · 보여 줄 움직임).
-2. **장(chapter)마다 서브에이전트 하나에 맡겨요.** 장 하나 = 파일 하나(`src/parts/20-….js`, `30-….js` …)라서 여러 서브에이전트가 동시에 써도 파일이 겹치지 않아요.
-   - 맡길 때 프롬프트에 넣는 것: 맡은 파일 경로, 그 장의 장면 목록, 읽을 파일(gaze.md · writing.md · 이 SKILL.md의 "꼭 지킬 것"과 "함정" · `10-kit.js` · `data.js`), 레이아웃 약속(데스크톱은 그림 왼쪽 · pin 오른쪽 끝, 모바일은 그림 위 · pin 아래 끝 같은 것), 완료 기준(빌드 성공 · 그 장 id의 `GAZE=1` 경고 0 · 말투 grep 0).
-   - 서브에이전트는 `10-kit.js` · `data.js`를 고치지 않아요. 도우미나 값이 더 필요하면 결과 보고에 적고, 메인 세션이 추가해요.
-   - 서브에이전트가 자기 장을 확인하려고 빌드할 때는 `--out=dist/<이름>.html`로 따로 만들어요. 최종 결과물(`dist/<작업 폴더 이름>.html`)은 메인 세션만 만들고, 이 조각들은 마지막 정리 단계에서 지워요.
+1. **메인 세션이 먼저 쓰는 것:** 글 원장 `notes/source.md`(박자 글 · 화면 숫자)와 `node text.mjs`로 만든 `src/data.js`, 공용 도구 `src/app.js`(색 `C_` · 장 이름 `CH_NAMES` · 그리기 `D` · 세계 도구 `W`), 장면 목록(장면마다 id · 박자 · pin 이름 · 보여 줄 움직임).
+   그다음 계약서 `CONTRACT.md`를 이 이야기에 맞게 고쳐요(읽는 사람 · 도구 · 나눔 표). 출발점에 든 `CONTRACT.md`가 「네트워크」로 다 채운 본보기예요.
+2. **장(chapter)마다 서브에이전트 하나에 맡겨요.** 장면 하나 = 파일 하나(`src/scenes/NN-이름.js`)라서 여러 서브에이전트가 동시에 써도 파일이 겹치지 않아요.
+   빌드가 이 파일들을 이름 순서대로 붙이고 파일마다 `{ }`로 감싸서, 최상위 이름이 서로 부딪히지 않아요. 이름이 `_`로 시작하는 파일은 빌드에서 빠져요.
+   - 맡길 때 프롬프트에 넣는 것: 맡은 장면 파일 경로, 그 장의 장면 목록, 읽을 파일(`CONTRACT.md` · gaze.md · writing.md · 이 SKILL.md의 "꼭 지킬 것"과 "함정" · `src/app.js` · `notes/source.md`), 레이아웃 약속(데스크톱은 그림 왼쪽 · pin 오른쪽 끝, 모바일은 그림 위 · pin 아래 끝 같은 것), 완료 기준(빌드 성공 · 그 장 id의 `GAZE=1` 경고 0 · 말투 grep 0).
+   - 서브에이전트는 자기 장면 파일만 고쳐요. 공용 파일(`notes/source.md` · `src/data.js` · `src/app.js` · `src/boot.js` · `src/base.css` · `src/app.css` · `build.mjs`)은 고치지 않아요. 글이 그림과 안 맞거나 도우미 · 값이 더 필요하면 결과 보고에 적고, 메인 세션이 고쳐요. 그 장면에만 쓰는 도우미는 자기 파일 안에 만들어요.
+   - 서브에이전트가 자기 장면을 확인하려고 빌드할 때는 번호로 골라 따로 만들어요. `node build.mjs --scenes=07,08 --out=dist/<이름>.html`이면 `07-` · `08-`로 시작하는 장면 파일만 들어가요. 최종 결과물(`dist/<작업 폴더 이름>.html`)은 메인 세션만 만들고, 이 조각들은 마지막 정리 단계에서 지워요.
    - 결과 보고는 짧게 받아요. 만든 장면 id, 검사 결과, 남은 문제만요. 코드를 보고에 붙이지 않게 해요.
-3. **메인 세션이 마무리해요:** `cat src/parts/*.js > src/scenes.js && node build.mjs`, 전체 크기 검사, 접촉 시트 확인. 고칠 장면이 있으면 그 장을 쓴 서브에이전트에게 이어서 맡겨요(새로 만들지 않아요).
+3. **메인 세션이 마무리해요:** `node build.mjs`로 장면 파일을 모두 모아 최종 결과물을 만들고, 전체 크기 검사, 접촉 시트 확인을 해요. 고칠 장면이 있으면 그 장을 쓴 서브에이전트에게 이어서 맡겨요(새로 만들지 않아요).
 
-장면이 6개 이하로 적으면 나누지 않고 메인 세션에서 써도 돼요. 서브에이전트마다 문서를 따로 읽어서 전체 토큰은 오히려 늘어요.
+장면이 6개 이하로 적으면 나누지 않고 메인 세션에서 써도 돼요. 서브에이전트마다 문서를 따로 읽어서 전체 토큰은 오히려 늘어요. 이때는 `starter-report`처럼 `src/scenes.js` 한 파일에 써도 빌드돼요.
 
 **고칠 때는 바뀐 곳만 고쳐요.**
 - 이미 있는 파일은 통째로 다시 쓰지 않고 Edit(또는 바뀐 줄만 바꾸는 짧은 스크립트)으로 고쳐요.
@@ -103,11 +118,24 @@ description: 주식 분석 보고서나 어려운 기술 개념을 한국어 쉬
 
 ## 구조
 
+개념 설명 출발점(`assets/starter/`)의 파일이에요.
+
 | 파일 | 역할 |
 | --- | --- |
-| `src/boot.js` | 장면 섹션 · 캔버스 · 글 생성. **시선 엔진**: 박자 읽기/보기 구간, `placeSay`(잉크가 가장 적은 pin 옆 자리 고르기), pin 빛 · 고리 · 이음선, `window.__gaze` · `__gazeInk` |
-| `src/app.css` | `.say`(태그 + 쉬운 말)는 그림 위 절대 위치, 글 둘레만 국소 그늘 |
+| `notes/source.md` | 글 원장. 장면 `## sNN · chN · 이름`, 박자 `- pin \| 글`, 맨 아래 「화면 숫자」 |
+| `text.mjs` | 노트 → `src/data.js`(`TXT`와 `T(id, ats)`). 62자 넘는 글을 알려 줘요 |
+| `src/app.js` | 장면 런타임과 이 이야기의 세계. 색 `C_` · 장 이름 `CH_NAMES` · 그리기 `D` · 세계 도구 `W` · `scene()` |
+| `src/scenes/NN-이름.js` | 장면 하나 = 파일 하나. 파일 이름 순서가 장면 순서예요 |
+| `src/boot.js` | 장면 섹션 · 캔버스 · 글 생성. **시선 엔진**: 박자 읽기/보기 구간, `placeSay`(잉크가 가장 적은 pin 옆 자리 고르기), pin 빛 · 고리 · 이음선, `window.__gaze` · `__gazeInk`. HUD 장 칩(`CH_NAMES`) |
+| `src/engine.js` · `src/kit.js` | 스크롤 엔진(진행률 `p` · 곡선 `E` · `seg`)과 DOM 도우미 |
+| `src/base.css` · `src/app.css` | 바탕 · HUD · 장 목록. `.say`(태그 + 쉬운 말)는 그림 위 절대 위치, 글 둘레만 국소 그늘 |
+| `src/page.html` | 제목 · 설명 · HUD 틀 |
+| `build.mjs` | 단일 HTML로 묶기. 기본 결과는 `dist/<작업 폴더 이름>.html`. `--scenes=07,08` 그 장면만 · `--out=` 결과 경로 · `--publish=` 복사. 합친 스크립트의 문법을 먼저 검사해요 |
+| `spec.mjs` | 장면 파일의 박자에서 촬영 지점을 만들어 `check-spec.txt`에 적어요(`--end`는 박자 끝만) |
 | `check.mjs` | 화면 검사 + 시선 검사(`_gaze.json`, `GAZE=1` 분홍 표시) |
+| `CONTRACT.md` | 장면을 나눠 맡길 때 쓰는 계약서(「네트워크」로 채운 예) |
+
+보고서 출발점(`assets/starter-report/`)은 장면이 `src/scenes.js` 한 파일이고, 보고서용 파일이 더 있어요. `export.mjs` · `stock.config.mjs` · `translate.dict.mjs`(번역), `verify-quotes.mjs` · `verify-numbers.mjs`(검증), `src/claims.js` · `src/report.js`(주장 · 원문), `src/chapters/ch-read.*`(원문 부록)예요.
 
 `draw(g, p, bi)` 안에서 쓰는 것:
 

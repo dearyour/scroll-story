@@ -61,7 +61,7 @@ TRADINGAGENTS_RESULTS_DIR=./runs/b TRADINGAGENTS_LLM_PROVIDER=anthropic \
 complete_report.md
 ```
 
-starter의 `stock.config.mjs` `files` 표가 이 구조를 따른다.
+starter-report의 `stock.config.mjs` `files` 표가 이 구조를 따른다.
 
 - `runs.<id>.dir`에 각 실행의 보고서 폴더를 적는다.
 - `complete_report.md` 머리말에는 실행 환경(공급자 이름 등)이 적혀 있다. 공개 페이지에 그대로 옮기지 않는다.

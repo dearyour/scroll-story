@@ -1,6 +1,6 @@
 {
   "name": "scroll-story",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Plain-Korean scrollytelling skills (single HTML): text sits right next to the part of the picture it talks about, and the picture holds still while you read. motion — stock reports and hard concepts as motion graphics; game — technical topics as a defense game; code — a repository's folders, one layer at a time.",
   "author": {
     "name": "dearyour",
