@@ -1,7 +1,7 @@
 # 장면 계약 — 스프링 백엔드, 폴더 순서대로
 
 폴더: `<작업 폴더>` (이하 `.`) — 이 파일은 spring-layers(스프링 백엔드) 예시의 계약서예요. 새 레포에 맞게 고쳐 써요(references/contract-template.md).
-스킬: story-stock-data (`<skill-dir>/SKILL.md`, 특히 `references/folder-story.md` · `references/gaze.md` · `references/writing.md`). **먼저 넷 다 읽어요.**
+스킬: scroll-story:code (`<skill-dir>/SKILL.md`, 특히 `references/folder-story.md` · `references/gaze.md` · `references/writing.md`). **먼저 넷 다 읽어요.**
 예시: `src/scenes/01-open.js`(리드가 만든 첫 장면, 검사 통과). 같은 엔진의 완성본: 이 스타터의 `src/scenes/`(29장면 전부 검사 통과. 문법 · 연출 수준 참고).
 
 ## 읽는 사람
