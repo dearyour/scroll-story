@@ -12,23 +12,31 @@ description: 레포 폴더 구조를 처음 보는 개발자에게 설명하는 
 첫 예시는 스프링 백엔드예요(가상 레포 `cafe-api`, 29장면). 스타터에 장면 29개가 전부 들어 있어요.
 다른 스택이면 트리 · 층 · 코드만 바꾸면 돼요([references/folder-story.md](references/folder-story.md)에 스택별 표가 있어요).
 
-- 엔진 · 글 문법(시선 한 점): [references/gaze.md](references/gaze.md) — motion(scroll-story:motion)과 같아요. **장면을 짜기 전에 먼저 읽어요.**
-- 말투: [references/writing.md](references/writing.md) — 문장 규칙이 디자인 규칙보다 먼저예요.
-- 레포 이야기 틀 · 스택별 매핑 · 장면 유형: [references/folder-story.md](references/folder-story.md).
-- 장면을 여러 에이전트에 나눌 때: [references/contract-template.md](references/contract-template.md). 채운 예: [assets/starter/CONTRACT.md](assets/starter/CONTRACT.md).
-- 출발점: [assets/starter/](assets/starter/) — `text.mjs`(글 원장 → data.js) · `spec.mjs`(촬영 지점) · `build.mjs` · `check.mjs` · `src/`(engine · kit · boot(시선 엔진 + 잉크 지도) · app.js(세계 도구) · scenes/ 29장면) · `notes/source.md`(글 원장 + 화면 코드).
+## 읽을 문서
 
-## 말투 — 한국 사람이 쓰는 자연스러운 문장 (가장 중요한 규칙)
+| 문서 | 언제 읽나 |
+| --- | --- |
+| [references/gaze.md](references/gaze.md) | 늘. 글 문법(시선 한 점) · 글 크기 · 검사 기준. 엔진은 scroll-story:motion과 같아요. **장면을 짜기 전에 먼저 읽어요.** |
+| [references/writing.md](references/writing.md) | 늘. 말투 규칙 전문과 grep 세 줄 |
+| [references/folder-story.md](references/folder-story.md) | 늘. 주인공과 층을 정하기 전에 읽어요(작업 순서 2). 6장 틀 · 스택별 매핑 · 꼭 넣는 장면 · 장면 유형 · 글 원장 쓰는 법 · 세계 바꾸기 |
+| [references/contract-template.md](references/contract-template.md) | 장면을 에이전트에 나눌 때만(장면 7개 이상). 아래 "장면 작성 나누기"와 같이 봐요. 채운 예는 [assets/starter/CONTRACT.md](assets/starter/CONTRACT.md) |
 
-- **해요체**, 한 문장에 한 생각, 핵심부터. 사람이 주어, 능동형, 평소 낱말.
-- 번역체("~하는 것입니다" · "~를 통해" · "이 그림에서 ~" · 무생물 주어 · 명사 조각문)와 AI 말투("바로 ~예요" · "단순히 A가 아니라 B" · "즉," · "볼까요?" · 사실인데 "~할 수 있어요" · 대시 잇기)를 빼요.
+출발점은 [assets/starter/](assets/starter/)예요. `text.mjs`(글 원장 → `data.js`) · `spec.mjs`(촬영 지점) · `build.mjs` · `check.mjs` · `notes/source.md`(글 원장 + 화면 코드) · `src/`(engine · kit · boot(시선 엔진 + 잉크 지도) · `app.js`(세계 도구) · `scenes/` 29장면)가 들어 있어요.
+`src/scenes/`는 다 합쳐 300KB쯤이라 통째로 읽지 않아요. folder-story.md 「장면 유형」에서 비슷한 장면 번호를 찾아 그 파일만 읽어요.
+
+## 말투 (가장 중요한 규칙)
+
+문장 규칙이 디자인 규칙보다 먼저예요. 해요체로, 번역체와 AI 말투 없이 써요.
+규칙 전문과 검사 grep 세 줄은 [references/writing.md](references/writing.md)에 있어요. 다 쓰면 grep 세 줄을 0으로 만들고, 글만 처음부터 끝까지 소리 내어 읽어요.
+
 - **직업 비유를 쓰지 않아요.** "컨트롤러는 라우터 같은 거예요" 식으로 빗대지 않아요. 대신 읽는 사람이 실제로 만나는 접점만 그대로 적어요(프론트 개발자면 CORS 에러 · 201 · 400 응답 모양 · 응답은 바로 오고 알림은 늦게).
-- 다 쓰면 writing.md의 grep 세 줄을 0으로 만들고, 글만 처음부터 끝까지 소리 내어 읽어요.
 
-## 글 규칙 (motion과 같음)
+## 글 규칙
 
-- 한 박자에 한 문장. 글은 크게(데스크톱 24–38px · 모바일 21px), 세 줄(약 60자)을 넘지 않아요. 넘으면 박자를 나눠요.
-- 글 속 낱말 = 그림 라벨. 글이 "커넥션 풀"이면 라벨도 "커넥션 풀"이에요.
+글 크기 · 한 박자 한 문장 · 글을 흐리게 하지 않기는 gaze.md에 있어요. 여기에는 gaze.md에 없는 것만 적어요.
+
+- **세 줄을 넘지 않아요**(62자 안쪽). 넘으면 박자를 나눠요. 글자를 줄이지 않아요. 넘는 글은 `node text.mjs`가 알려 줘요.
+- **글 속 낱말 = 그림 라벨.** 글이 "커넥션 풀"이면 라벨도 "커넥션 풀"이에요.
 - **코드 · 파일 이름 · 숫자는 `notes/source.md` 맨 아래 「화면 코드 · 숫자」에 있는 것만** 캔버스에 써요. 거기 없는 코드를 지어내지 않아요. 줄여 써도 낱말 · 기호 · 따옴표는 그대로예요.
 - 글이 말하는 표시(`@Transactional` · `@app.get` · `resource "aws_instance"`)는 그 박자에 코드 카드의 그 줄이 밝고, 움직임이 그 줄에서 시작해요.
 
@@ -39,9 +47,31 @@ description: 레포 폴더 구조를 처음 보는 개발자에게 설명하는 
 3. **출발점 복사.** `cp -R <skill>/assets/starter <작업 폴더>`. 스킬 안의 starter는 고치지 않아요.
 4. **글 원장 `notes/source.md`.** `## sNN · chN · 이름` 아래 `- pin | 글` 한 줄이 박자 하나예요. 맨 아래 「화면 코드 · 숫자」에 폴더 트리 · 주인공 글자 · 코드 전부 · 숫자를 적어요(캔버스는 이것만 써요). `node text.mjs` → `src/data.js`.
 5. **세계 `src/app.js`.** `TREE`(폴더 트리) · `LAYERS`(주인공이 지나는 층 순서와 색) · `CH_NAMES`(장 칩) · `REQ`(주인공 알약 글자) · `C_.layer`(폴더 색)를 새 레포에 맞게 바꿔요. 도구는 그대로 써요: `W.req`(주인공 알약) · `W.code`(코드 카드, `@표시` 테두리 색 · 문자열 amber 자동) · `W.anno`(표시 알약) · `W.tree` · `W.folder` · `W.term` · `W.db` · `W.box`. 다른 언어면 `W.code`의 토큰 정규식에 그 언어 예약어 · 데코레이터(`@app.get` · `resource` · `kind:`)를 더해요.
-6. **장면 `src/scenes/NN-이름.js`.** `scene({ id, len, ...T("sNN", [at…], [hold…]), draw(g, p, bi) })`. 박자의 pin 이름마다 `g.mark`를 조건 없이 매번 불러요. 코드 줄에 pin을 둘 때는 `W.code(...)`가 돌려주는 `lines[i].cy`를 써요. 장면이 많으면 공용 파일을 먼저 확정하고 contract-template.md를 채워 장면을 에이전트에 나눠요(spring 예시는 7명 × 3–4장면).
+6. **장면 `src/scenes/NN-이름.js`.** `scene({ id, len, ...T("sNN", [at…], [hold…]), draw(g, p, bi) })`. 박자의 pin 이름마다 `g.mark`를 조건 없이 매번 불러요. 코드 줄에 pin을 둘 때는 `W.code(...)`가 돌려주는 `lines[i].cy`를 써요. 장면이 7개 이상이면 아래 "장면 작성 나누기"대로 에이전트에 나눠요.
 7. **검사.** `node spec.mjs` → `check-spec.txt`. `GAZE=1 node check.mjs <url> <out> 1440 900 "$(cat check-spec.txt)"`를 1440×900 · 2000×1000 · 390×844에서, `REDUCE=1 … 1280 720 "$(node spec.mjs --end >/dev/null; cat check-spec.txt)"`로 동작 줄이기까지. 오류 0(파비콘 404 제외) · `gazeWarn` 0 · 가로 넘침 0. **접촉 시트를 직접 열어 봐요.** 말투 grep 0.
 8. **빌드 · 게시.** `node build.mjs --publish=<정적 폴더>/<이름>.html`. 커밋은 사용자가 요청할 때만.
+9. **정리.** 마지막 `dist/index.html`이 검사를 다 통과하면 `dist`에는 `index.html` 하나만 남겨요. 나눠 맡은 에이전트가 만든 조각(`a.html` · `lead.html` · `agent-a.html` 같은 것)은 지워요.
+   ```bash
+   find dist -type f ! -name index.html -delete
+   ```
+
+## 장면 작성 나누기 (컨텍스트 아끼기)
+
+장면 코드는 결과물 그 자체라 양을 줄이지 않아요. 대신 메인 세션(리드)에 장면 코드가 쌓이지 않게 에이전트에 나눠요.
+장면이 6개 이하로 적으면 나누지 않고 메인 세션에서 써도 돼요. 에이전트마다 문서를 따로 읽어서 전체 토큰은 오히려 늘어요.
+
+1. **리드가 먼저 굳혀요.** 글 원장 `notes/source.md` → `src/data.js`, 세계 `src/app.js`, 첫 장면 `src/scenes/01-open.js`(검사 통과)까지예요. 에이전트는 이 공용 파일을 고치지 않으니 나누기 전에 끝내 둬요.
+2. **계약서를 써요.** [references/contract-template.md](references/contract-template.md)를 작업 폴더에 `CONTRACT.md`로 복사해 채워요(나눔 표 · 장면별 그림 요점). 에이전트 하나에 장면 3–4개예요(spring 예시는 7명).
+3. **에이전트에 맡겨요.** 건네는 말은 contract-template.md 맨 위에 있어요. 장면 하나 = 파일 하나라 여러 에이전트가 동시에 써도 파일이 겹치지 않아요.
+   에이전트는 자기 장면만 `dist/<이름>.html`로 빌드해 검사하고, 코드 없이 짧게 보고해요(자세한 것은 계약서에 있어요).
+   공용 도구나 값이 더 필요하다는 보고가 오면 리드가 더해요.
+4. **리드가 마무리해요.** `node build.mjs`로 전체를 빌드하고 작업 순서 7–9를 해요.
+   고칠 장면이 있으면 그 장면을 만든 에이전트에게 이어서 맡겨요(새 에이전트를 만들지 않아요). 그 에이전트는 계약서와 자기 장면을 이미 알고 있어요.
+
+**고칠 때는 바뀐 곳만 고쳐요.**
+- 이미 있는 파일은 통째로 다시 쓰지 않고 Edit(또는 바뀐 줄만 바꾸는 짧은 스크립트)으로 고쳐요.
+- 고친 뒤 파일 전체를 다시 읽어 확인하지 않아요. 빌드와 검사 결과로 확인해요.
+- 파일을 다시 볼 때는 고칠 장면 부분만 `grep -n`으로 찾아 그 줄 범위만 읽어요.
 
 ## 꼭 지킬 것 (spring-layers를 만들며 사용자가 확인한 것)
 
@@ -57,7 +87,12 @@ description: 레포 폴더 구조를 처음 보는 개발자에게 설명하는 
 - `draw`는 같은 박자에서 여러 번 불려요(글 자리 계산: 박자 처음 · 가운데 · 끝을 따로 그려 잉크 지도로 합쳐요). 바깥 상태를 바꾸지 않아요.
 - 읽기 구간의 어둠 그라데이션 때문에 알파 0.2–0.3으로 흐린 카드도 글 밑에서는 「지금 잉크」로 잡혀요. 글 밑에 남길 요소는 알파 0.07 이하로 두거나, 다음 박자 카드는 앞 박자 끝에 테두리만 미리 비치게 해요.
 - 글 자리 잉크는 12px 칸 단위라 가는 선 하나만 글 상자를 지나도 9%가 돼요. 선은 글 자리를 피해 그려요.
-- 글 자리 계산은 박자 **첫 그림**을 써요. 다음 박자에서 물러날 카드는 앞 박자 끝에 미리 흐려지게 해요(spring s04b `dimk`).
+- 글 자리 계산은 박자 **첫 그림**부터 재요(pin 자리도 첫 그림에서 부른 `g.mark` 값이에요). 다음 박자에서 물러날 카드는 앞 박자 끝에 미리 흐려지게 해요(spring s04b `dimk`).
 - 동작 줄이기는 박자 N의 완성 상태를 다음 at−0.001에서 그려요. 박자 끝에 걸쳐 흐려지게 하면 그 박자 그림이 흐려 보이니, 물러남은 경계에서 바로 바꿔요.
-- pin 둘레 40px에는 글이 앉지 않아요. 모바일은 pin 위나 아래에 빈 띠(약 110px)를 남겨요.
-- 기준 무대 데스크톱 1120×720 · 모바일 350×760(`g.k`로 확대). 1440×900에서 `G ≈ {x 58, y 74, w 998, h 611}`, 390×844에서 `G ≈ {x 14, y 63, w 287, h 662}`.
+- pin 둘레 40px에는 글이 앉지 않아요(점과 바로 옆 라벨 자리). 모바일은 pin 위나 아래에 빈 띠(약 110px)를 남겨요.
+- 장면은 기준 무대(데스크톱 1120×720 · 모바일 350×760)에 그려요. 엔진이 화면에 맞춰 통째로 키워요(`g.k`, 데스크톱 최대 1.6배 · 모바일 1.3배). 1440×900에서 1.25배, 2000×1000에서 1.39배, 390×844에서 1.11배예요.
+  `g.W` · `g.H` · `g.G` · `g.mark` 좌표는 모두 기준 무대 좌표예요. `innerWidth`를 장면에서 직접 쓰지 않아요. 1440×900에서 `G ≈ {x 58, y 74, w 998, h 611}`, 390×844에서 `G ≈ {x 14, y 63, w 287, h 662}`.
+
+## 함정
+
+- 아티팩트로 게시하면 스타일시트는 Google Fonts와 `cdn.jsdelivr.net/npm`에서만 불러와져요. Pretendard는 `/gh/`가 아니라 `/npm/pretendard@…` 경로로 불러와요.
