@@ -281,6 +281,16 @@ for (const [id, mod] of CHAPTERS) {
   marks.push({ id, num: two(marks.length + 1), name: "원문 번역", s });
 }
 
+/* 장 칩: 장면의 ch(장 번호)로 묶는다. 칩을 누르면 그 장 첫 장면으로 간다. */
+const chipHost = $("#hudCh");
+if (chipHost && typeof CH_NAMES !== "undefined") {
+  chipHost.innerHTML = CH_NAMES.map((n, i) => {
+    const first = SCENES.find((d) => d.ch === i + 1);
+    return first ? `<li><a href="#${first.id}" data-jump="${first.id}" data-ch="${i + 1}"><i>${i + 1}</i>${esc(n)}</a></li>` : "";
+  }).join("");
+}
+const chipLinks = chipHost ? $$("a", chipHost) : [];
+
 /* 레일 · HUD */
 const rail = $("#rail");
 rail.innerHTML = marks.map((m, i) => `<li><a href="#${m.id}" data-i="${i}"><span>${m.num} ${esc(m.name)}</span><i></i></a></li>`).join("");
@@ -313,6 +323,8 @@ function hudSync() {
   if (ci === cur) return;
   cur = ci;
   $("#hudNum").textContent = marks[ci].num;
+  const chNow = SCENES.find((d) => d.id === marks[ci].id)?.ch;
+  chipLinks.forEach((a) => (Number(a.dataset.ch) === chNow ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current")));
   $("#hudName").textContent = marks[ci].name;
   railLinks.forEach((a, i) => (i === ci ? a.setAttribute("aria-current", "step") : a.removeAttribute("aria-current")));
 }

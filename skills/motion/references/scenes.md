@@ -1,6 +1,6 @@
 # 장면 레시피 — 주장 하나를 그림 하나로
 
-코드 전체는 [scene-library.js](scene-library.js)(17개). 출발점 [starter/src/scenes.js](../assets/starter/src/scenes.js)에는 그중 6개(★)가 들어 있다.
+코드 전체는 [scene-library.js](scene-library.js)(17개). 보고서 출발점 [starter-report/src/scenes.js](../assets/starter-report/src/scenes.js)에는 그중 6개(★)가 들어 있다.
 주식 보고서용 v1 레시피다. 코드에 `g.mark`가 없으니 가져다 쓸 때 박자마다 pin을 더한다.
 장면 문법(`beats`의 `pin` · `hold`, `g.mark`)은 gaze.md, `draw` 안에서 쓰는 값은 SKILL.md의 "구조"를 따른다.
 

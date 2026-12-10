@@ -1,5 +1,5 @@
-/* story-stock 장면 라이브러리 — 실제 페이지에서 쓴 장면 17개 전체. 복사해서 starter/src/scenes.js에 붙이고
-   data.js 값 · Q(…) 인용 · 캡션을 그 보고서에 맞게 바꿔 쓴다. 런타임(D · chart · Q · scene)은 starter/src/app.js.
+/* story-stock 장면 라이브러리 — 실제 페이지에서 쓴 장면 17개 전체. 복사해서 starter-report/src/scenes.js에 붙이고
+   data.js 값 · Q(…) 인용 · 캡션을 그 보고서에 맞게 바꿔 쓴다. 런타임(D · chart · Q · scene)은 starter-report/src/app.js.
    PX · FIN은 예시 보고서(SNDK, 기준일 2026-10-26)의 숫자다. 다른 보고서에서는 반드시 그 보고서의 값으로 바꾼다. */
 
 /* 00 — 두 갈래: 같은 출발점에서 나온 두 실행의 궤적이 에이전트 11개 관문을 지나며 벌어진다. */
