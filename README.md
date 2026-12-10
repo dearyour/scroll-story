@@ -84,25 +84,15 @@ scroll-story/
 
 스킬마다 엔진과 도구를 자기 폴더에 다 들고 있어요. 하나만 고쳐도 나머지는 그대로예요.
 
-## 옛 레포에서 옮겨 오는 분께
-
-이 묶음은 아래 세 레포를 그대로 옮겨 이름만 바꾼 것이에요. 옛 레포는 그대로 남아 있어요.
-
-| 옛 레포 | 옮겨 온 판 | 새 이름 |
-|---|---|---|
-| [story-stock-v2](https://github.com/dearyour/story-stock-v2) | 0.2.0 (`499dbf7`) + PR 1번 | `scroll-story:motion` |
-| [story-game](https://github.com/dearyour/story-game) | 0.1.0 (`4fbb755`) | `scroll-story:game` |
-| [story-stock-data](https://github.com/dearyour/story-stock-data) | 0.1.0 (`f512e6b`) | `scroll-story:code` |
-
-- motion에는 김민아님이 story-stock-v2에 올린 PR 1번(스킬 문서 중복 정리와 규칙 충돌 수정)이 커밋 그대로 들어 있어요. game · code에도 같은 정리를 맞춰 옮겼어요. 고맙습니다.
-- 옛 플러그인과 함께 깔려 있으면 같은 일을 하는 스킬이 둘씩 보여요. 설치 스크립트가 알려 주고, 정리는 `claude plugin uninstall story-game@story-game`처럼 해요.
-- 옛 설치 스크립트가 만든 `/story-game` 별칭은 새 스킬을 가리키도록 바꿔요. 직접 만든 같은 이름의 파일은 건드리지 않아요.
-
 ## 준비물
 
 빌드 · 검사 도구는 Node 18+와 설치된 Google Chrome이 필요해요(`playwright-core`, `~/.cache/story-stock-pw`).
 
 > `motion`의 예시 보고서(SNDK, 기준일 2026-10-26)는 공개 시장 데이터를 AI가 분석한 것이며 투자 권유가 아니에요.
+
+## 고마운 분
+
+- [김민아](https://github.com/minglet) — 스킬 문서에 겹쳐 있던 규칙을 한 곳으로 모으고, 서로 맞지 않던 규칙을 바로잡았어요(motion · game · code).
 
 ## 라이선스
 
