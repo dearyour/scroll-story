@@ -3,11 +3,13 @@
 어려운 내용을 **스크롤로 내려 읽는 이야기 한 장**(단일 HTML)으로 만드는 Claude Code 스킬 묶음이에요.
 영어권에서는 이런 형식을 scrollytelling(스크롤하면 그림이 바뀌며 이야기가 이어지는 형식)이라고 불러요.
 
-세 스킬 모두 같은 시선 엔진 위에 있어요.
-
-- 글이 **그 박자에 볼 그림 바로 옆**에 붙어요. 눈이 위아래로 오가지 않아요.
-- 글을 읽는 동안 그림은 멈추고, 볼 자리 둘레만 밝아요. 스크롤하면 그림이 움직이고, 다음 글이 뜰 자리에서 멈춰요.
-- 검사 도구가 글과 볼 자리 사이 거리, 글 밑을 지나는 그림의 양을 재서 경고해요.
+<table>
+<tr>
+<td width="33%" align="center" valign="top"><img src="https://github.com/dearyour/scroll-story/raw/media/motion-desktop.gif" alt="/story-motion: 큰 파일이 패킷으로 부서져 라우터 그물을 타고 서버로 흘러가는 장면" width="100%"><br><code>/story-motion</code><br>개념 · 보고서 → 모션그래픽</td>
+<td width="33%" align="center" valign="top"><img src="https://github.com/dearyour/scroll-story/raw/media/game-desktop.gif" alt="/story-game: 주 데이터베이스가 무너지고 복제본과 백업이 막아 최종 보스 클리어가 뜨는 장면" width="100%"><br><code>/story-game</code><br>기술 주제의 위계 → 방어전 게임</td>
+<td width="33%" align="center" valign="top"><img src="https://github.com/dearyour/scroll-story/raw/media/code-desktop.gif" alt="/story-code: 요청이 폴더 층을 따라 내려가고 의존성 알약이 이어지는 장면" width="100%"><br><code>/story-code</code><br>레포 폴더 → 한 층씩 내려가기</td>
+</tr>
+</table>
 
 ## 스킬 셋
 
@@ -22,6 +24,52 @@
 - 내용을 **쉽게 풀어 보여 주고** 싶다 → `/story-motion`
 - 내용에 **위계 · 강약 · 순서**가 있다(무엇이 더 위험한지, 무엇이 무엇을 막는지) → `/story-game`
 - **레포**를 처음 보는 사람에게 보여 주고 싶다 → `/story-code`
+
+## 설치
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/dearyour/scroll-story/main/install.sh | bash
+```
+
+플러그인 설치, 자동 업데이트 켜기, 짧은 별칭 셋(`/story-motion` · `/story-game` · `/story-code`)까지 한 번에 해요.
+설치한 뒤 Claude Code를 다시 시작해요.
+
+또는 Claude Code 안에서:
+
+```text
+/plugin marketplace add dearyour/scroll-story
+/plugin install scroll-story@scroll-story
+```
+
+이렇게 설치하면 짧은 별칭이 없어서 `/scroll-story:motion`처럼 정식 이름으로 불러요.
+
+## 준비물
+
+빌드 · 검사 도구는 Node 18+와 설치된 Google Chrome이 필요해요(`playwright-core`, `~/.cache/story-stock-pw`).
+
+## 쓰기
+
+```text
+/story-motion 이 종목 분석 보고서 두 편을 쉬운 말 스토리로. 어디서 같고 왜 갈렸는지까지
+/story-motion 운영체제가 프로그램마다 메모리를 나눠 주는 법
+
+/story-game 프론트 배포를 게임처럼. 본진은 사용자가 보는 화면, 최종 보스는 잘못 나간 배포
+/story-game 쿠버네티스가 서비스를 살려 두는 법. 파드 하나 죽는 것부터 etcd 장애까지
+
+/story-code 이 레포 폴더 구조를 처음 보는 프론트엔드 개발자가 읽게 만들어 줘
+/story-code FastAPI 백엔드, 요청 한 통이 라우터 → 스키마 → 서비스 → 모델 → Celery까지
+```
+
+이름을 치지 않고 말로 해도 돼요. "이 개념 게임처럼 보여 줘", "이 레포 폴더 구조 설명해 줘"처럼 말하면 맞는 스킬이 불려요.
+제목은 요청한 주제를 그대로 써요. 프론트 배포를 `/story-game`으로 만들면 제목은 「프론트 배포」예요.
+
+| 부르는 법 | 예 |
+|---|---|
+| 짧은 별칭(설치 스크립트로 설치했을 때) | `/story-motion` |
+| 정식 이름(어떻게 설치했든) | `/scroll-story:motion` |
+| 말로 | "이 보고서 쉬운 말 스토리로 만들어 줘" |
+
+결과물은 작업 폴더의 `dist/<작업 폴더 이름>.html` 한 파일이에요. 만드는 동안 생긴 조각 페이지는 마지막에 지워요.
 
 ## 예시로 보기
 
@@ -116,48 +164,6 @@
 | 휴대폰에서 | 그림을 세로로 다시 쌓아요 | 글 띠는 그대로, 카메라가 따라가요 | 코드 카드가 화면 너비를 다 써요 |
 | 설치하면 받는 출발점 | 「네트워크」 21장면, 주식 보고서용 SNDK 6장면 | 「백엔드 방어전」 17장면 | 「스프링 백엔드」 29장면 |
 
-## 설치
-
-```bash
-curl -fsSL https://raw.githubusercontent.com/dearyour/scroll-story/main/install.sh | bash
-```
-
-플러그인 설치, 자동 업데이트 켜기, 짧은 별칭 셋(`/story-motion` · `/story-game` · `/story-code`)까지 한 번에 해요.
-설치한 뒤 Claude Code를 다시 시작해요.
-
-또는 Claude Code 안에서:
-
-```text
-/plugin marketplace add dearyour/scroll-story
-/plugin install scroll-story@scroll-story
-```
-
-이렇게 설치하면 짧은 별칭이 없어서 `/scroll-story:motion`처럼 정식 이름으로 불러요.
-
-## 쓰기
-
-```text
-/story-motion 이 종목 분석 보고서 두 편을 쉬운 말 스토리로. 어디서 같고 왜 갈렸는지까지
-/story-motion 운영체제가 프로그램마다 메모리를 나눠 주는 법
-
-/story-game 프론트 배포를 게임처럼. 본진은 사용자가 보는 화면, 최종 보스는 잘못 나간 배포
-/story-game 쿠버네티스가 서비스를 살려 두는 법. 파드 하나 죽는 것부터 etcd 장애까지
-
-/story-code 이 레포 폴더 구조를 처음 보는 프론트엔드 개발자가 읽게 만들어 줘
-/story-code FastAPI 백엔드, 요청 한 통이 라우터 → 스키마 → 서비스 → 모델 → Celery까지
-```
-
-이름을 치지 않고 말로 해도 돼요. "이 개념 게임처럼 보여 줘", "이 레포 폴더 구조 설명해 줘"처럼 말하면 맞는 스킬이 불려요.
-제목은 요청한 주제를 그대로 써요. 프론트 배포를 `/story-game`으로 만들면 제목은 「프론트 배포」예요.
-
-| 부르는 법 | 예 |
-|---|---|
-| 짧은 별칭(설치 스크립트로 설치했을 때) | `/story-motion` |
-| 정식 이름(어떻게 설치했든) | `/scroll-story:motion` |
-| 말로 | "이 보고서 쉬운 말 스토리로 만들어 줘" |
-
-결과물은 작업 폴더의 `dist/<작업 폴더 이름>.html` 한 파일이에요. 만드는 동안 생긴 조각 페이지는 마지막에 지워요.
-
 ## 폴더 구조
 
 ```text
@@ -179,10 +185,6 @@ scroll-story/
 ```
 
 - 스킬마다 엔진과 도구를 자기 폴더에 다 들고 있어요. 하나만 고쳐도 나머지는 그대로예요.
-
-## 준비물
-
-빌드 · 검사 도구는 Node 18+와 설치된 Google Chrome이 필요해요(`playwright-core`, `~/.cache/story-stock-pw`).
 
 ## 고마운 분
 
