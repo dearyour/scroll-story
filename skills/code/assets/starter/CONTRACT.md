@@ -122,7 +122,7 @@ REDUCE=1 node check.mjs http://localhost:8791/<이름>.html $OUT-reduce 1280 720
 - s08: 트리에서 controller/ 밝고 OrderController 카드. 박자 2: @RestController 알약에서 반환값이 JSON 모양으로 바뀌어 나온다. 박자 3: 요청 알약이 `@PostMapping` 줄로 꽂힌다(주소 짝 표 `POST /orders → create`).
 - s09: `@PathVariable Long id` · `@RequestParam int page` 줄, 주소 `GET /orders/1031?page=2`에서 숫자가 떨어져 나와 변수에 들어간다. 박자 2: 본문 JSON이 `@RequestBody`를 지나 record 모양(필드 둘)으로 접힌다. 박자 3: `ResponseEntity.status(201)` 줄에서 201 도장이 찍혀 프론트 쪽으로 나간다.
 - s10: dto/ 두 파일. 박자 2: 받는 모양 · 주는 모양 두 카드가 양쪽에, 요청 JSON이 왼쪽 모양에, 응답 JSON이 오른쪽 모양에 맞춰진다. 박자 3: `record` 한 줄에서 생성자 · getter 코드가 저절로 펼쳐져 나온다(흐리게).
-- s11: `@NotBlank` · `@Min(1)` 알약이 필드 옆에 붙는다. 박자 2: `@Valid` 관문, qty 0인 요청이 관문에서 막힌다(서비스까지 못 감). 박자 3: 400 응답 카드 `{ "field": "qty", "message": "1 이상이어야 해요" }`.
+- s11: `@NotBlank` · `@Min(1)` 알약이 필드 옆에 붙는다. 박자 2: `@Valid` 검사, qty 0인 요청이 검사에서 막힌다(서비스까지 못 감). 박자 3: 400 응답 카드 `{ "field": "qty", "message": "1 이상이어야 해요" }`.
 - s12: 여러 컨트롤러에서 예외 선이 한 곳(GlobalExceptionHandler)으로 모인다. 박자 2: `@ExceptionHandler` 줄마다 400 · 404 도장. 박자 3: 컨트롤러 카드 안 try-catch 블록이 지워진다.
 - s13: service/ 카드 `create` 메서드, 안의 세 줄(재고 확인 · 값 계산 · 저장)이 순서대로 밝는다. 박자 2: 컨트롤러는 얇은 통로, 서비스는 두꺼운 방으로 그린다. 박자 3: @Service 알약 → 선반 → 컨트롤러 생성자로 꽂힌다.
 - s14: `@Transactional` 괄호가 메서드를 감싼다. 박자 2: 주문 저장 · 재고 차감 두 상자, 둘째가 빨강으로 실패하면 둘 다 되감긴다(롤백). 박자 3: 메서드 끝에서 커밋 도장, DB 통에 두 줄이 확정된다.

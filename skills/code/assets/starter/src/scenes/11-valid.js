@@ -1,7 +1,7 @@
 /* s11 검증 — OrderCreateRequest 카드의 필드 줄에 `@NotBlank` · `@Min(1)` 알약이 바깥에서 날아와 꽂히고, 꽂히는 순간 코드 글자가 돼요.
-   두 번째 박자에 아래 줄이 켜져요: 프론트에서 → OrderController 카드 → `@Valid` 관문 → service/ 상자.
-   qty 0인 요청 알약이 컨트롤러를 지나 관문에 닿는 순간 빨갛게 튕겨요. service/ 상자는 끝까지 어둡게 남아요(거기까지 못 가요).
-   세 번째 박자에 관문 앞에서 400 도장이 찍히고, `{ "field": "qty", "message": "1 이상이어야 해요" }` 카드가 프론트 쪽으로 돌아가요. */
+   두 번째 박자에 아래 줄이 켜져요: 프론트에서 → OrderController 카드 → `@Valid` 검사 → service/ 상자.
+   qty 0인 요청 알약이 컨트롤러를 지나 검사에 닿는 순간 빨갛게 튕겨요. service/ 상자는 끝까지 어둡게 남아요(거기까지 못 가요).
+   세 번째 박자에 검사 앞에서 400 도장이 찍히고, `{ "field": "qty", "message": "1 이상이어야 해요" }` 카드가 프론트 쪽으로 돌아가요. */
 
 const DTO11_D = ["public record OrderCreateRequest(", "    String menu,", "    int qty", ") {}"];
 const DTO11_M = ["record OrderCreateRequest(", "  String menu,", "  int qty", ") {}"];
@@ -70,9 +70,9 @@ scene({
     const pulse = rd ? 0 : Math.sin(g.t * 2.4) * 0.5 + 0.5;
     // 박자 1: 규칙 알약 둘이 날아와 꽂힌다
     const rk = RULES11.map((_, i) => seg(p, 0.04 + i * 0.13, 0.17 + i * 0.13));
-    // 박자 2: 줄이 켜짐 → 요청이 컨트롤러로 → 관문으로 → 튕김
+    // 박자 2: 줄이 켜짐 → 요청이 컨트롤러로 → 검사로 → 튕김
     const row2 = E.out(seg(p, 0.29, 0.33)); // 박자 1 끝에 미리 켜져 박자 2 시작에 보인다
-    const rowB = m ? E.out(seg(p, 0.35, 0.41)) : row2; // 모바일은 관문만 미리 켜고 나머지는 박자 2에서(아래 DTO 카드 옆 글 자리를 비운다)
+    const rowB = m ? E.out(seg(p, 0.35, 0.41)) : row2; // 모바일은 검사만 미리 켜고 나머지는 박자 2에서(아래 DTO 카드 옆 글 자리를 비운다)
     const m1 = E.inOut(seg(p, 0.41, 0.49));
     const m2 = E.inOut(seg(p, 0.5, 0.57));
     const bk = seg(p, 0.57, 0.64);
@@ -106,7 +106,7 @@ scene({
     });
     if (rk[0] >= 1) D.text(g, "검증 규칙", dto.x + dto.w - 12, dto.y + L.px + 7, { px: m ? 13 : 14, w: 800, color: C_.dto, align: "right", alpha: 0.9 });
 
-    // ── 박자 2 줄: 프론트에서 → 컨트롤러 → @Valid 관문 → service/ ──
+    // ── 박자 2 줄: 프론트에서 → 컨트롤러 → @Valid 검사 → service/ ──
     const gate = L.gate;
     let ctrl = null;
     if (row2 > 0) {
@@ -116,7 +116,7 @@ scene({
         const ctrlHi = m1 >= 1 && m2 < 1 ? [1] : undefined;
         ctrl = W.code(g, L.ctrl.x, L.ctrl.y, CTRL11, { title: "OrderController.java", color: C_.ctrl, px: L.px, alpha: rowB, hi: ctrlHi, dim: ctrlHi ? 0.45 : 1 });
       }
-      // 관문: 문설주 둘 + @Valid 알약
+      // 검사: 문설주 둘 + @Valid 알약
       const hot = bk > 0 && bk < 1 ? E.out(1 - bk) : 0;
       const gcol = hot > 0.2 ? C_.bad : C_.ctrl;
       const sh = D.shake(g, 4 * hot, 1);
@@ -129,9 +129,9 @@ scene({
         D.line(g, gate.x + sh, gate.y - gate.len / 2, gate.x + sh, gate.y + gate.len / 2, { color: gcol, w: 5, alpha: a, glow: 10 + 20 * hot });
         D.rect(g, gate.x - 14 + sh, gate.y - gate.len / 2 - 4, 28, 8, { color: gcol, r: 3, alpha: a });
         D.rect(g, gate.x - 14 + sh, gate.y + gate.len / 2 - 4, 28, 8, { color: gcol, r: 3, alpha: a });
-        W.anno(g, "@Valid", gate.x + 56 + sh, gate.y - 28, gcol, { px: 16, alpha: a, glow: 12 + 18 * hot }); // 관문 오른쪽에 매달린다(위 글 자리를 비운다)
+        W.anno(g, "@Valid", gate.x + 56 + sh, gate.y - 28, gcol, { px: 16, alpha: a, glow: 12 + 18 * hot }); // 검사 오른쪽에 매달린다(위 글 자리를 비운다)
       }
-      D.text(g, "관문", m ? gate.x - gate.len / 2 : gate.x + 14, m ? gate.y - 20 : gate.y + gate.len / 2 - 4, { px: m ? 13 : 14, w: 800, color: C_.ink2, align: "left", alpha: a });
+      D.text(g, "검사", m ? gate.x - gate.len / 2 : gate.x + 14, m ? gate.y - 20 : gate.y + gate.len / 2 - 4, { px: m ? 13 : 14, w: 800, color: C_.ink2, align: "left", alpha: a });
       // service/ 상자: 끝까지 어둡다
       const svcA = (m && st3 > 0 ? rowB * (1 - st3 * 0.7) : rowB);
       W.box(g, L.svc.x, L.svc.y, L.svc.w, L.svc.h, "service/", C_.svc, { alpha: svcA * 0.45, px: m ? 14 : 15 });
@@ -164,7 +164,7 @@ scene({
       }
       const a = Math.min(1, rowB * 2) * (st3 > 0 ? 1 - st3 : 1);
       if (a > 0) W.req(g, x, y, { s, text: BAD11, color: col, glow: 14 + 10 * pulse, alpha: a });
-      // 튕기는 순간 관문에 빨간 금
+      // 튕기는 순간 검사에 빨간 금
       if (bk > 0 && bk < 0.5) {
         const r = 10 + 40 * bk;
         D.dot(g, stop.x + (m ? 0 : 22), stop.y + (m ? 20 : 0), r, { fill: false, ring: C_.bad, ringW: 2.5, alpha: 1 - bk * 2, glow: 14 });
