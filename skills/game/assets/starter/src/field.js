@@ -1,5 +1,5 @@
 /* 전장 · 요청 흐름 · 게임 HUD.
-   F = 전장(자리 · 카메라 · 판 · 배경 · 흐름), H = 화면 위 게임 표시(보스 체력 바 · 해금 카드 · 대열 패널 · 떠오르는 글자 · 도장).
+   F = 전장(자리 · 카메라 · 판 · 배경 · 흐름), H = 화면 위 게임 표시(보스 체력 바 · 추가 카드 · 대열 패널 · 떠오르는 글자 · 도장).
    잉크 규칙: 판 · 격자 · 배경은 어둡게(세 채널 합 210 아래 또는 알파 0.35 아래) 그려 글 자리 측정에 잡히지 않게 한다.
    밝은 것은 병력 · 요청 · 이름표 · HUD뿐이다. */
 
@@ -358,7 +358,7 @@ const H = {
     return { x, y, w, h };
       });
   },
-  /** 해금 카드. (x, y) = 왼쪽 위. o: badge(기본 「해금」) · line(줄 이름) · name · rows [[항목, 값, 나쁨?], …] · col · k */
+  /** 추가 카드. (x, y) = 왼쪽 위. o: badge(기본 「추가」) · line(줄 이름) · name · rows [[항목, 값, 나쁨?], …] · col · k */
   card(g, x, y, o) {
     return fixed(g, () => {
     const k = clamp(o.k ?? 1);
@@ -367,7 +367,7 @@ const H = {
       // 모바일: 아래쪽 한 줄(딱지 + 줄 + 이름)
       const G = g.G;
       const col = o.col ?? C_.ok;
-      const badge = o.badge ?? "해금";
+      const badge = o.badge ?? "추가";
       const label = (o.line ? o.line + " · " : "") + o.name;
       const w = D.width(g, label, { px: 13, w: 850 }) + D.width(g, badge, { px: 10.5, w: 850 }) + 44;
       const x = G.x + G.w - w;
@@ -389,7 +389,7 @@ const H = {
     const xx = dock ? G.x + G.w - w : clamp(x, G.x, G.x + G.w - w);
     const yy = (dock ? (g.m ? G.y + G.h - h - 26 : g.H - h - 18 / g.k) : clamp(y, G.y, G.y + G.h - h)) + (1 - E.out(k)) * 14;
     H.panel(g, xx, yy, w, h, col, { alpha: k });
-    const badge = o.badge ?? "해금";
+    const badge = o.badge ?? "추가";
     const bw = D.width(g, badge, { px: 10.5, w: 850 }) + 12;
     D.rect(g, xx + 12, yy + 10, bw, 16, { color: col, alpha: k, r: 2 });
     D.text(g, badge, xx + 12 + bw / 2, yy + 22, { px: 10.5, w: 850, color: "#05070c", align: "center", alpha: k });

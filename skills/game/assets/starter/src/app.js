@@ -53,13 +53,13 @@ const CH_NAMES = LV.map((l) => l.name);
 const KIND = {
   ready: { label: "준비", c: "#9fb6ff", rank: 0 },
   wave: { label: "하위", c: "#6fdcff", rank: 1 },
-  unlock: { label: "해금", c: "#5dffa8", rank: 0 },
+  unlock: { label: "추가", c: "#5dffa8", rank: 0 },
   elite: { label: "정예", c: "#ffb648", rank: 2 },
   mid: { label: "중간 보스", c: "#ff5a7d", rank: 3 },
   boss: { label: "최종 보스", c: "#ff2e63", rank: 4 },
   result: { label: "결과", c: "#eef3ff", rank: 0 },
 };
-const kindOf = (s) => (/^\d+\s*단계/.test(s) || s.startsWith("웨이브") ? "wave" : s === "해금" ? "unlock" : s === "정예" ? "elite" : s === "중간 보스" ? "mid" : s === "최종 보스" ? "boss" : s === "결과" ? "result" : "ready");
+const kindOf = (s) => (/^\d+\s*단계/.test(s) ? "wave" : s === "추가" ? "unlock" : s === "정예" ? "elite" : s === "중간 보스" ? "mid" : s === "최종 보스" ? "boss" : s === "결과" ? "result" : "ready");
 /* 대열: 앞줄부터. */
 const LINES = [
   { id: "전열", c: "#4fc8ff", units: ["cdn", "limiter", "lb"] },

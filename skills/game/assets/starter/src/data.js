@@ -73,7 +73,7 @@ const TXT = {
   ]
  },
  "s05": {
-  "kind": "해금",
+  "kind": "추가",
   "name": "로드 밸런서",
   "ch": 2,
   "beats": [
