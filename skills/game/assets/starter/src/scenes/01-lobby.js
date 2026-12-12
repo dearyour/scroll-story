@@ -17,8 +17,8 @@ scene({
     const tx = g.m ? G.x : G.x + 4;
     const ty = g.m ? g.B.bottom + 44 : G.y + 62;
     fixOn(g);
-    D.text(g, "백엔드 방어전", tx, ty, { px: g.m ? 36 : 56, w: 900, color: C_.ink, alpha: ta, glow: 22, glowColor: "#4fc8ff" });
-    D.text(g, "BACKEND DEFENSE", tx + 2, ty + (g.m ? 20 : 26), { px: g.m ? 11 : 14, w: 700, fam: "disp", color: "#4fc8ff", alpha: ta, ls: 4 });
+    D.text(g, "9시 특가를 버티기", tx, ty, { px: g.m ? 36 : 56, w: 900, color: C_.ink, alpha: ta, glow: 22, glowColor: "#4fc8ff" });
+    D.text(g, "SURVIVE 21:00", tx + 2, ty + (g.m ? 20 : 26), { px: g.m ? 11 : 14, w: 700, fam: "disp", color: "#4fc8ff", alpha: ta, ls: 4 });
     const cy = ty + (g.m ? 38 : 50);
     H.panel(g, tx, cy, 216, 50, C_.warn, { alpha: ta });
     D.text(g, "오늘 밤", tx + 14, cy + 22, { px: 11.5, w: 750, color: C_.ink3, alpha: ta });

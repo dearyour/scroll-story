@@ -1,7 +1,7 @@
 /* 장면 런타임 — 장면 하나 = 화면 전체 캔버스. 그림은 진행률 p(스크롤)의 함수로 그리고,
    시간(Engine.t)은 깜빡임 · 회전 같은 배경 생명에만 쓴다(동작 줄이기에서는 멈춘다).
    글은 박자마다 시선 자리(g.mark) 옆에 boot.js가 붙인다. 장면은 src/scenes/NN-이름.js 파일 하나에 하나.
-   세계: 「백엔드 방어전」 — 쇼핑몰 서버를 지키는 방어전. 본진은 데이터베이스.
+   세계: 「9시 특가를 버티기」 — 쇼핑몰 서버를 지키는 이야기. 본진은 데이터베이스.
    그리기 도구: iso.js(투영 · 입체 도형) · units.js(병력 · 요청 · 보스) · field.js(전장 · 흐름 · 게임 HUD). */
 
 const C_ = {
@@ -49,7 +49,7 @@ const LV = [
   { id: "결과", name: "대열", c: "#eef3ff" },
 ];
 const CH_NAMES = LV.map((l) => l.name);
-/* 사고의 위계: 웨이브(하위) < 정예 < 중간 보스 < 최종 보스. kindOf("웨이브 3") → "wave" */
+/* 사고의 위계: 하위(N단계) < 정예 < 중간 보스 < 최종 보스. kindOf("3단계") → "wave" */
 const KIND = {
   ready: { label: "준비", c: "#9fb6ff", rank: 0 },
   wave: { label: "하위", c: "#6fdcff", rank: 1 },
@@ -59,7 +59,7 @@ const KIND = {
   boss: { label: "최종 보스", c: "#ff2e63", rank: 4 },
   result: { label: "결과", c: "#eef3ff", rank: 0 },
 };
-const kindOf = (s) => (s.startsWith("웨이브") ? "wave" : s === "해금" ? "unlock" : s === "정예" ? "elite" : s === "중간 보스" ? "mid" : s === "최종 보스" ? "boss" : s === "결과" ? "result" : "ready");
+const kindOf = (s) => (/^\d+\s*단계/.test(s) || s.startsWith("웨이브") ? "wave" : s === "해금" ? "unlock" : s === "정예" ? "elite" : s === "중간 보스" ? "mid" : s === "최종 보스" ? "boss" : s === "결과" ? "result" : "ready");
 /* 대열: 앞줄부터. */
 const LINES = [
   { id: "전열", c: "#4fc8ff", units: ["cdn", "limiter", "lb"] },
