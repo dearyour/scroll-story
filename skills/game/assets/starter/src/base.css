@@ -63,7 +63,7 @@ a { color: inherit; }
 .hud-xp { position: absolute; left: var(--gut); right: var(--gut); bottom: 0; height: 2px; background: rgba(170, 195, 255, 0.1); pointer-events: none; }
 .hud-xp i { display: block; height: 100%; width: 0; background: var(--xc, var(--ink2)); box-shadow: 0 0 10px var(--xc, transparent); }
 
-/* 스테이지 목록(오른쪽): 사고의 위계가 표식 모양으로 보인다 — 하위(짧은 줄) · 해금(초록 줄) · 정예(마름모) · 중간 보스(육각) · 최종 보스(큰 육각). */
+/* 스테이지 목록(오른쪽): 사고의 위계가 표식 모양으로 보인다 — 하위(짧은 줄) · 추가(초록 줄) · 정예(마름모) · 중간 보스(육각) · 최종 보스(큰 육각). */
 .rail { position: fixed; z-index: 50; right: 14px; top: 72px; bottom: 16px; display: flex; flex-direction: column; pointer-events: none; }
 .rail ol { margin: auto 0; max-height: 100%; overflow-y: auto; scrollbar-width: none; pointer-events: auto; display: grid; gap: 0; }
 .rail ol::-webkit-scrollbar { display: none; }

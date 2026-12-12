@@ -98,7 +98,7 @@ const A = F.army(g, V, {
 | --- | --- |
 | `H.roster(g, have, { now, base })` | 대열 패널(데스크톱 왼쪽 아래, 모바일 맨 아래 한 줄). `have`는 병력 이름 배열(`LINES`의 `units`에 있는 이름) |
 | `H.bossBar(g, { kind, name, glyph, hp, weak, weakK })` | 위 가운데 체력 바. `kind`: `elite` · `mid` · `boss`. `weakK`가 0.5를 넘으면 약점이 밝혀져요 |
-| `H.card(g, x, y, { line, name, col, rows, k, badge })` | 해금 카드. 데스크톱은 오른쪽 아래 붙박이(좌표 무시), 모바일은 한 줄. `rows`는 `[[항목, 값, 나쁨?], …]`. `dock: false`면 좌표에 둬요 |
+| `H.card(g, x, y, { line, name, col, rows, k, badge })` | 추가 카드. 데스크톱은 오른쪽 아래 붙박이(좌표 무시), 모바일은 한 줄. `rows`는 `[[항목, 값, 나쁨?], …]`. `dock: false`면 좌표에 둬요 |
 | `H.stamp(g, x, y, "클리어", k, col)` | 도장. 모바일은 글 띠 아래로 자동으로 내려요 |
 | `H.chip(g, x, y, s, col, { align, px, fam, alpha })` | 병력 옆에 붙어 있는 알약 이름표 |
 | `H.pop(g, x, y, s, k, col)` | 떠오르다 사라지는 글자. `k`는 p의 구간(한 번) 또는 `(p * 9) % 1`(반복, 동작 줄이기에서는 그리지 않게) |

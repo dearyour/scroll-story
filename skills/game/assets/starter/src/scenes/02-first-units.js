@@ -55,7 +55,7 @@ scene({
       if (dead) H.chip(g, x, y - 40 * V.zs, "서버 죽음", C_.bad, { align: "center" });
       else H.pop(g, x, y - 20 * V.zs, "새 서버", seg(p, 0.88, 1.02), C_.ok, { px: 14 });
     }
-    // 해금 카드
+    // 추가 카드
     if (sv && p < 0.34) {
       const [x, y] = sv.mid;
       H.card(g, g.m ? g.G.x : x - 290, g.m ? y - 220 : y - 190, { k: seg(p, 0.05, 0.12), line: "중열", name: "서버", col: C_.server, rows: [["하는 일", "요청을 읽고 답을 만들어요"], ["죽으면", "다시 띄우면 돼요"]] });
