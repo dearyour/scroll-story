@@ -1,4 +1,4 @@
-/* s03 웨이브 1 · 요청 한 줄 — 요청이 하나씩 들어와 서버 → 데이터베이스 → 답으로 돌아간다. */
+/* s03 1단계 · 요청 한 줄 — 요청이 하나씩 들어와 서버 → 데이터베이스 → 답으로 돌아간다. */
 const ATS = [0, 0.5];
 const CAM = { desk: [[4.9, 3.5, 1.1, 0.5, 0.6]], mob: [[4.9, 2.3, 0.96, 0.52, 0.54]] };
 scene({
@@ -43,7 +43,7 @@ scene({
       D.text(g, s, bx + bw / 2, y0 + 56, { px: 10, w: 700, color: C_.ink3, align: "center", alpha: ga });
     });
     g.mark("ms", sx, g.m ? y0 : y0 + 62, { up: 24 });
-    H.stamp(g, g.m ? g.G.x + g.G.w / 2 : g.G.x + g.G.w * 0.72, g.G.y + (g.m ? 150 : 110), "웨이브 1 클리어", seg(p, 0.9, 0.98), C_.ok, { px: g.m ? 18 : 22 });
+    H.stamp(g, g.m ? g.G.x + g.G.w / 2 : g.G.x + g.G.w * 0.72, g.G.y + (g.m ? 150 : 110), "1단계 통과", seg(p, 0.9, 0.98), C_.ok, { px: g.m ? 18 : 22 });
     H.roster(g, ["server", "db"], {});
   },
 });

@@ -1,4 +1,4 @@
-/* s10 웨이브 5 · 읽기 폭주 — 복제본이 읽기를 나눠 받는다. 복제본은 조금 늦게 따라온다. */
+/* s10 5단계 · 읽기 폭주 — 복제본이 읽기를 나눠 받는다. 복제본은 조금 늦게 따라온다. */
 const ATS = [0, 0.34, 0.67];
 const FOCUS = [["db"], ["r1", "r2", "db"], ["db", "r1"]]; // 모바일에서 박자마다 밝게 둘 병력
 const CAM = { desk: [[9.0, 3.5, 1.3, 0.5, 0.56]], mob: [[9.2, 2.3, 1.08, 0.52, 0.58]] };
@@ -75,7 +75,7 @@ scene({
       const r1p = F.pt(g, V, "r1", 0.8);
       H.chip(g, r1p[0], r1p[1] - 30 * V.zs, lag >= 1 ? "후기 있음" : "후기 아직 없음", lag >= 1 ? C_.ok : C_.warn, { align: "center", alpha: seg(p, 0.7, 0.74) });
     }
-    H.stamp(g, g.G.x + g.G.w * (g.m ? 0.5 : 0.2), g.G.y + (g.m ? 150 : 110), "웨이브 5 클리어", seg(p, 0.95, 0.995), C_.ok, { px: g.m ? 18 : 22 });
+    H.stamp(g, g.G.x + g.G.w * (g.m ? 0.5 : 0.2), g.G.y + (g.m ? 150 : 110), "5단계 통과", seg(p, 0.95, 0.995), C_.ok, { px: g.m ? 18 : 22 });
     H.roster(g, p < 0.34 ? ["server", "db", "lb", "store", "cdn", "cache"] : ["server", "db", "lb", "store", "cdn", "cache", "replica"], { now: p >= 0.34 ? "replica" : null, base: 1 - seg(p, 0.03, 0.2) * 0.3 + split * 0.3 });
   },
 });
