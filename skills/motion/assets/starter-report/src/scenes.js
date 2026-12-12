@@ -4,7 +4,7 @@
    글은 그 자리 바로 옆에 뜨고, 읽는 동안 그림은 멈춘다(boot.js). 한 박자 = 한 문장이 기본. 레시피 전체는
    스킬의 references/scene-library.js(17개)와 references/scenes.md. */
 
-/* 00 — 두 갈래: 같은 출발점에서 나온 두 실행의 궤적이 에이전트 11개 관문을 지나며 벌어진다. */
+/* 00 — 두 갈래: 같은 출발점에서 나온 두 실행의 궤적이 에이전트 11단계를 지나며 벌어진다. */
 const GATES = ["시장", "뉴스", "재무", "강세", "약세", "매니저", "트레이더", "공격", "보수", "중립", "최종"];
 const GATE_OUT = {
   claude: ["보유 유지", "보유 유지", "보유 유지", "매수", "매도", "보유 유지", "보유 유지", "보유 유지", "보유 유지", "보유 유지", "보유 유지"],
@@ -28,7 +28,7 @@ scene({
     const span = m ? G.w * 0.36 : G.h * 0.4;
     const gA = (i) => lerp(A0 + (A1 - A0) * 0.08, A1, i / 10);
     const P = (a, c) => (m ? [c, a] : [a, c]);
-    // 관문
+    // 단계
     GATES.forEach((name, i) => {
       const a = gA(i);
       const passed = head * (A1 - A0) + A0 >= a - 2;
@@ -75,7 +75,7 @@ scene({
         }
       }
       D.dot(g, hd[0], hd[1], m ? 6 : 8, { color: col, glow: 26 });
-      // 지나간 관문의 등급
+      // 지나간 단계의 등급
       SPREAD.forEach((sp, i) => {
         const a = gA(i);
         if (head * (A1 - A0) + A0 < a - 2) return;
