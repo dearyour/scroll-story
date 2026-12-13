@@ -5,10 +5,10 @@ const arg = (n) => process.argv.find((a) => a.startsWith(`--${n}=`))?.slice(n.le
 const only = arg("only")?.split(",");
 const mode = arg("mode") || "both";
 const out = [];
-for (const f of readdirSync(new URL("./src/scenes", import.meta.url)).filter((f) => /^\d\d-.*\.js$/.test(f)).sort()) {
+for (const f of readdirSync(new URL("./src/scenes", import.meta.url)).filter((f) => /^\d\d[a-z]?-.*\.js$/.test(f)).sort()) {
   if (only && !only.some((n) => f.startsWith(n))) continue;
   const src = readFileSync(new URL(`./src/scenes/${f}`, import.meta.url), "utf8");
-  const id = src.match(/T\("(s\d\d)"/)?.[1];
+  const id = src.match(/T\("(s\d\d[a-z]?)"/)?.[1];
   const at = src.match(/const ATS = \[([^\]]+)\]/)?.[1];
   if (!id || !at) continue;
   const m = [0, id];

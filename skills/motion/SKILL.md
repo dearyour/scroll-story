@@ -1,6 +1,6 @@
 ---
 name: motion
-description: 주식 분석 보고서나 어려운 기술 개념을 한국어 쉬운 말 스크롤 스토리(단일 HTML)로 만든다. 주장 하나에 화면 전체 Canvas 2D 모션그래픽 장면 하나. v1(story-stock)과 달리 글이 아래 띠에 있지 않고, 그 박자에 봐야 할 그림 바로 옆에 붙는다. 글을 읽는 동안 그림이 멈추므로 눈이 한 곳만 따라가도 이해된다. /story-motion · /scroll-story:motion 요청, "story-stock-v2로", "시선 한 곳만 따라가게", "위아래로 왔다 갔다 안 하게", "story-stock v2로", 주식 보고서 · 개념 설명(컴퓨터 과학 · 데이터 · 운영체제 등)을 읽기 편한 모션 스토리로 만들 때 쓴다. 기술 주제의 위계를 게임처럼은 scroll-story:game, 레포 폴더 설명은 scroll-story:code, v1 결과물 유지 · 수정은 story-stock, 제품 화면 중심 이력은 story-html · story-html-v2, 영상은 motion-show · create-youtube.
+description: 주식 분석 보고서나 어려운 기술 개념을 한국어 쉬운 말 스크롤 스토리(단일 HTML)로 만든다. 주장 하나에 화면 전체 Canvas 2D 모션그래픽 장면 하나. v1(story-stock)과 달리 글이 아래 띠에 있지 않고, 그 박자에 봐야 할 그림 바로 옆에 붙는다. 글을 읽는 동안 그림이 멈추므로 눈이 한 곳만 따라가도 이해된다. /story-motion · /scroll-story:motion 요청, "story-stock-v2로", "시선 한 곳만 따라가게", "위아래로 왔다 갔다 안 하게", "story-stock v2로", 주식 보고서 · 개념 설명(컴퓨터 과학 · 데이터 · 운영체제 등)을 읽기 편한 모션 스토리로 만들 때 쓴다. 기술 주제의 위계를 게임처럼은 scroll-story:game, 레포 폴더 설명은 scroll-story:code, v1 결과물 유지 · 수정은 story-stock, 제품 화면 중심 이력은 story-html · story-html-v2, 영상은 motion-show · create-youtube. 로컬에서 연 페이지의 낱말을 더 풀어 달라는 「설명 더하기」 요청(explain.mjs 출력이나 붙여 넣은 글)도 이 스킬이 맡는다.
 ---
 
 # scroll-story:motion — 눈은 한 곳만
@@ -19,6 +19,7 @@ description: 주식 분석 보고서나 어려운 기술 개념을 한국어 쉬
 | [references/scenes.md](references/scenes.md) | 주식 보고서일 때만. 장면 레시피 17개 표 |
 | [references/scene-library.js](references/scene-library.js) | 주식 보고서에서 레시피를 가져다 쓸 때만. 60KB라 통째로 읽지 말고, 필요한 장면 id를 grep으로 찾아 그 부분만 읽어요. v1 코드라 `g.mark`가 없어요. 박자마다 pin을 더해요. |
 | [references/tradingagents.md](references/tradingagents.md) | TradingAgents로 보고서를 새로 만들 때만 |
+| [references/explain.md](references/explain.md) | 「설명 더하기」 요청이 왔을 때만. `explain.mjs` 출력이나 사용자가 붙여 넣은 「설명 더하기」 글 |
 
 ## 출발점
 
@@ -43,6 +44,17 @@ description: 주식 분석 보고서나 어려운 기술 개념을 한국어 쉬
 - **세 줄을 넘지 않아요**(약 60자). 넘으면 박자를 나눠요. 글자를 줄이지 않아요. 개념 설명 출발점에서는 62자를 넘는 글을 `node text.mjs`가 알려 줘요.
 - **글 속 낱말 = 그림 라벨.** 글에 "캐시"라고 쓰면 그림 라벨도 "캐시"예요. 같은 것에 다른 이름을 붙이지 않아요.
 - 태그(`tag`)는 짧게 써요. 누가 말했는지(보고서) 또는 장 이름(설명 노트)을 넣어요. 글 위 작은 한 줄로 붙어요.
+
+## 휴대폰 화면 (묻지 않고, 시작할 때 한 줄로 알려요)
+
+기본은 휴대폰 화면(390px)도 같이 만들어요. 만들지 말지 묻는 단계는 두지 않아요.
+
+- 요청이나 CLAUDE.md에 「모바일 빼고」 · 「PC만」 · 「데스크톱만」 · 「큰 화면만」이 있으면 처음부터 빼요.
+- 그런 말이 없으면 첫 진행 보고(장면 수 · 장 구성을 알리는 말)에 한 줄을 붙이고, **답을 기다리지 않고** 바로 시작해요.
+  「휴대폰 화면도 같이 만들어요. 필요 없으면 장면을 쓰기 전에 '모바일 빼고'라고 말해 주세요. 그만큼 덜 걸려요.」
+- 장면을 쓰기 시작한 뒤에 빼 달라고 하면 그때부터 쓰는 장면만 빼요. 이미 쓴 모바일 배치는 그대로 둬요.
+- **빼는 법:** `src/page.html`의 `<html lang="ko">`를 `<html lang="ko" data-mobile="off">`로 바꿔요. 엔진이 `g.m`을 늘 `false`로 두고, 820px보다 좁은 화면은 「큰 화면에 맞춰 만들었어요」 안내로 덮어요.
+  장면에 모바일 배치(`g.m` 갈래)를 쓰지 않고, 390×844 검사와 서브에이전트에게 주는 모바일 레이아웃 약속도 빼요. 결과 보고에 「휴대폰 화면은 뺐어요」라고 적어요.
 
 ## 작업 순서
 
@@ -76,6 +88,7 @@ description: 주식 분석 보고서나 어려운 기술 개념을 한국어 쉬
    ```bash
    find dist -type f ! -name "$(basename "$PWD").html" -delete
    ```
+9. **설명 대기.** 작업 폴더에서 `node explain.mjs`를 백그라운드로 띄워요(Bash `run_in_background: true` · `timeout: 7200000`). 결과 보고 끝에 한 줄을 붙여요. 「`dist/<이름>.html`을 파일로 열고 글의 낱말을 누르면, 그 말을 더 풀어 장면으로 붙여요.」 요청이 오면 [references/explain.md](references/explain.md)대로 해요.
 
 ## 장면 작성 나누기 (컨텍스트 아끼기)
 
@@ -106,7 +119,7 @@ description: 주식 분석 보고서나 어려운 기술 개념을 한국어 쉬
 - **틀에 가두지 않아요.** 밝은 제품 창, 기기 프레임, 신호등 점 창 크롬을 쓰지 않아요. 장면은 화면 전체예요.
 - **주장 하나 = 장면 하나.** 주장이 말하는 움직임 자체를 그려요. 표나 카드 나열로 대신하지 않아요.
 - **스크롤만으로 끝까지 가요.** 필요한 조작이 없어요. 모션 정지 버튼을 두지 않아요. 동작 줄이기는 OS 설정만 따라요.
-- **390px 모바일에서 가로 넘침이 없어요.** 모바일은 가로 축을 세로로 돌리고, 반으로 나누는 장면은 위/아래로 나누고, 라벨을 안쪽으로 정렬해요. 글은 화면 너비로 pin 위나 아래에 붙어요.
+- **390px 모바일에서 가로 넘침이 없어요.** 모바일은 가로 축을 세로로 돌리고, 반으로 나누는 장면은 위/아래로 나누고, 라벨을 안쪽으로 정렬해요. 글은 화면 너비로 pin 위나 아래에 붙어요. 모바일을 뺀 이야기(`data-mobile="off"`)는 안내 화면만 떠요.
 - **숫자는 전부 자료에서 와요.** 애니메이션 중간값을 라벨로 찍지 않고 끝값만 보여 줘요(끝값을 서서히 나타내거나 시작값 → 끝값으로 바꿔요). 새로 계산한 백분율을 화면에 올리지 않아요.
 - **예시 곡선은 「예시」라고 적어요.**
 - **장면 전환은 boot.js가 맞춰요.** 장면에서 신경 쓰지 않아요. 반쯤 잘린 그래픽이 화면에 걸리지 않아요.
@@ -133,6 +146,7 @@ description: 주식 분석 보고서나 어려운 기술 개념을 한국어 쉬
 | `build.mjs` | 단일 HTML로 묶기. 기본 결과는 `dist/<작업 폴더 이름>.html`. `--scenes=07,08` 그 장면만 · `--out=` 결과 경로 · `--publish=` 복사. 합친 스크립트의 문법을 먼저 검사해요 |
 | `spec.mjs` | 장면 파일의 박자에서 촬영 지점을 만들어 `check-spec.txt`에 적어요(`--end`는 박자 끝만) |
 | `check.mjs` | 화면 검사 + 시선 검사(`_gaze.json`, `GAZE=1` 분홍 표시) |
+| `src/explain.js` · `explain.mjs` | 설명 더하기. dist를 파일로 열었을 때만 켜져요. `--publish` 사본에서는 빠져요([references/explain.md](references/explain.md)) |
 | `CONTRACT.md` | 장면을 나눠 맡길 때 쓰는 계약서(「네트워크」로 채운 예) |
 
 보고서 출발점(`assets/starter-report/`)은 장면이 `src/scenes.js` 한 파일이고, 보고서용 파일이 더 있어요. `export.mjs` · `stock.config.mjs` · `translate.dict.mjs`(번역), `verify-quotes.mjs` · `verify-numbers.mjs`(검증), `src/claims.js` · `src/report.js`(주장 · 원문), `src/chapters/ch-read.*`(원문 부록)예요.

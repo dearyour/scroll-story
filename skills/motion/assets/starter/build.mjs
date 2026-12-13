@@ -3,7 +3,8 @@
 //   node build.mjs --scenes=02,03 --out=dist/a.html → only src/scenes/02-*.js · 03-*.js (a partial preview; delete it when done)
 //   node build.mjs --only=ch-hero,ch-end    → only those chapters (their sections stay, others drop)
 //   node build.mjs --out=dist/hero.html     → custom output path (relative to this folder)
-//   node build.mjs --publish=<path.html>    → also copy the result there (any static folder of any site)
+//   node build.mjs --publish=<path.html>    → also copy the result there (any static folder of any site), without src/explain.js
+//   node build.mjs --no-explain             → leave out src/explain.js (local "설명 더하기", on only when dist is opened as file://)
 // Scenes: src/scenes/NN-name.js, one scene({...}) per file, built in file-name order. Each file is wrapped in { }
 // so top-level names never collide. Files starting with "_" are never built. A single src/scenes.js also works.
 // Chapter order and module names come from the <!--ch-x--> markers in src/page.html:
@@ -12,11 +13,14 @@
 // Load order: engine · kit · data (from notes/source.md via text.mjs) · optional claims · report · app (scene runtime
 // and world helpers) · scenes.js · src/scenes/* · chapters · boot. CSS: base.css + optional app.css + chapter CSS.
 // The joined script is syntax-checked before writing, so one broken scene file fails the build instead of the page.
-import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { basename, dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const dir = dirname(fileURLToPath(import.meta.url));
+// 로컬 설명 더하기(src/explain.js + explain.mjs): dist를 파일로 열었을 때만 켜진다. --publish 사본에는 넣지 않는다.
+const SKILL = "scroll-story:motion";
+const explain = !process.argv.includes("--no-explain") && existsSync(join(dir, "src/explain.js"));
 const read = (p) => readFileSync(join(dir, p), "utf8");
 const arg = (name) => process.argv.find((a) => a.startsWith(`--${name}=`))?.slice(name.length + 3);
 const moduleName = (id) =>
@@ -64,6 +68,9 @@ const parts = [
     : []),
   ...chapters.map((id) => [id, read(`src/chapters/${id}.js`)]),
   ["boot", read("src/boot.js").replace("/*__CHAPTERS__*/", () => registry)],
+  ...(explain
+    ? [["explain", `${read("src/explain.js").replace("/*__EXPLAIN__*/ null", () => JSON.stringify({ name: basename(dir), skill: SKILL }))}\n/* ── /explain.js ── */`]]
+    : []),
 ];
 const js = `(() => {\n"use strict";\n${parts.map(([name, src]) => `/* ── ${name}.js ── */\n${src}`).join("\n")}\n})();`;
 if (/<\/script/i.test(js)) throw new Error("script contains </script>");
@@ -83,6 +90,7 @@ const target = arg("publish");
 if (process.argv.includes("--publish")) throw new Error("--publish needs a path: --publish=<file.html>");
 if (target) {
   mkdirSync(dirname(resolve(target)), { recursive: true });
-  copyFileSync(out, resolve(target));
+  // 배포 사본에는 로컬 설명 더하기를 넣지 않는다(파일로 열 때만 켜지지만 코드째 뺀다).
+  writeFileSync(resolve(target), html.replace(/\/\* ── explain\.js ── \*\/[\s\S]*?\/\* ── \/explain\.js ── \*\/\n?/, ""));
   console.log("published →", resolve(target));
 }

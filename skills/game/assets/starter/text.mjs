@@ -7,7 +7,7 @@ const md = readFileSync(new URL("./notes/source.md", import.meta.url), "utf8");
 const TXT = {};
 let cur = null;
 for (const line of md.split("\n")) {
-  const h = line.match(/^## (s\d\d) · ch(\d+) · (.+?) · (.+)$/);
+  const h = line.match(/^## (s\d\d[a-z]?) · ch(\d+) · (.+?) · (.+)$/);
   if (h) {
     cur = TXT[h[1]] = { kind: h[3].trim(), name: h[4].trim(), ch: +h[2], beats: [] };
     continue;
