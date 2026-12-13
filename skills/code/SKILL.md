@@ -1,6 +1,6 @@
 ---
 name: code
-description: 레포 폴더 구조를 처음 보는 개발자에게 설명하는 스크롤 스토리(단일 HTML)를 만든다. 백엔드(스프링 · 장고 · FastAPI · NestJS) · 파이썬 데이터 파이프라인 · 인프라(Terraform · Kubernetes · CI) 어떤 스택이든, 주인공 하나(요청 한 통 · 데이터 한 줄 · 배포 한 번)가 폴더를 위에서 아래로 한 층씩 내려가며 어느 폴더에 무엇이 있고 어디부터 읽는지, 실제 코드문과 표시(어노테이션 · 데코레이터 · 설정 키) · 줄임말의 뜻을 그림으로 보여 준다. scroll-story:motion 엔진(글이 그림 옆에 붙고 읽는 동안 그림이 멈춤) 위에 레포 설명용 세계 도구(폴더 트리 · 코드 카드 · 표시 알약 · 터미널 · DB)를 얹은 판. /story-code · /scroll-story:code 요청, "이 레포 폴더 구조 설명해 줘", "처음 보는 사람이 읽게", "spring-layers처럼", "어디 폴더에 뭐가 있고 어디부터 읽는지", "어노테이션 · 데코레이터 뜻까지"에 쓴다. 주식 보고서 · 일반 개념 설명은 scroll-story:motion, 기술 주제의 위계를 게임처럼은 scroll-story:game, 제품 화면 중심 이력은 story-html-v2. 로컬에서 연 페이지의 낱말을 더 풀어 달라는 「설명 더하기」 요청(explain.mjs 출력이나 붙여 넣은 글)도 이 스킬이 맡는다.
+description: 레포 폴더 구조를 처음 보는 개발자에게 설명하는 스크롤 스토리(단일 HTML)를 만든다. 백엔드(스프링 · 장고 · FastAPI · NestJS) · 파이썬 데이터 파이프라인 · 인프라(Terraform · Kubernetes · CI) 어떤 스택이든, 주인공 하나(요청 한 통 · 데이터 한 줄 · 배포 한 번)가 폴더를 위에서 아래로 한 층씩 내려가며 어느 폴더에 무엇이 있고 어디부터 읽는지, 실제 코드문과 표시(어노테이션 · 데코레이터 · 설정 키) · 줄임말의 뜻을 그림으로 보여 준다. scroll-story:motion 엔진(글이 그림 옆에 붙고 읽는 동안 그림이 멈춤) 위에 레포 설명용 세계 도구(폴더 트리 · 코드 카드 · 표시 알약 · 터미널 · DB)를 얹은 판. /story-code · /scroll-story:code 요청, "이 레포 폴더 구조 설명해 줘", "처음 보는 사람이 읽게", "spring-layers처럼", "어디 폴더에 뭐가 있고 어디부터 읽는지", "어노테이션 · 데코레이터 뜻까지"에 쓴다. 주식 보고서 · 일반 개념 설명은 scroll-story:motion, 기술 주제의 위계를 게임처럼은 scroll-story:game, 제품 화면 중심 이력은 story-html-v2. 로컬에서 연 페이지에서 누른 문장을 더 풀어 달라는 「설명 더하기」 요청(explain.mjs 출력이나 붙여 넣은 글)도 이 스킬이 맡는다.
 ---
 
 # scroll-story:code — 레포 폴더를 한 층씩 내려가는 이야기
@@ -66,7 +66,7 @@ description: 레포 폴더 구조를 처음 보는 개발자에게 설명하는 
    ```bash
    find dist -type f ! -name "$(basename "$PWD").html" -delete
    ```
-10. **설명 대기.** 작업 폴더에서 `node explain.mjs`를 백그라운드로 띄워요(Bash `run_in_background: true` · `timeout: 7200000`). 결과 보고 끝에 한 줄을 붙여요. 「`dist/<이름>.html`을 파일로 열고 글의 낱말을 누르면, 그 말을 더 풀어 장면으로 붙여요.」 요청이 오면 [references/explain.md](references/explain.md)대로 해요.
+10. **설명 대기.** 작업 폴더에서 `node explain.mjs`를 백그라운드로 띄워요(Bash `run_in_background: true` · `timeout: 7200000`). 결과 보고 끝에 한 줄을 붙여요. 「`dist/<이름>.html`을 파일로 열고 글을 누르면, 그 문장을 더 풀어 바로 뒤 장면으로 붙여요.」 요청이 오면 [references/explain.md](references/explain.md)대로 해요.
 
 ## 장면 작성 나누기 (컨텍스트 아끼기)
 

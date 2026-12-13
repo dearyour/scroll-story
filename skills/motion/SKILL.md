@@ -1,6 +1,6 @@
 ---
 name: motion
-description: 주식 분석 보고서나 어려운 기술 개념을 한국어 쉬운 말 스크롤 스토리(단일 HTML)로 만든다. 주장 하나에 화면 전체 Canvas 2D 모션그래픽 장면 하나. v1(story-stock)과 달리 글이 아래 띠에 있지 않고, 그 박자에 봐야 할 그림 바로 옆에 붙는다. 글을 읽는 동안 그림이 멈추므로 눈이 한 곳만 따라가도 이해된다. /story-motion · /scroll-story:motion 요청, "story-stock-v2로", "시선 한 곳만 따라가게", "위아래로 왔다 갔다 안 하게", "story-stock v2로", 주식 보고서 · 개념 설명(컴퓨터 과학 · 데이터 · 운영체제 등)을 읽기 편한 모션 스토리로 만들 때 쓴다. 기술 주제의 위계를 게임처럼은 scroll-story:game, 레포 폴더 설명은 scroll-story:code, v1 결과물 유지 · 수정은 story-stock, 제품 화면 중심 이력은 story-html · story-html-v2, 영상은 motion-show · create-youtube. 로컬에서 연 페이지의 낱말을 더 풀어 달라는 「설명 더하기」 요청(explain.mjs 출력이나 붙여 넣은 글)도 이 스킬이 맡는다.
+description: 주식 분석 보고서나 어려운 기술 개념을 한국어 쉬운 말 스크롤 스토리(단일 HTML)로 만든다. 주장 하나에 화면 전체 Canvas 2D 모션그래픽 장면 하나. v1(story-stock)과 달리 글이 아래 띠에 있지 않고, 그 박자에 봐야 할 그림 바로 옆에 붙는다. 글을 읽는 동안 그림이 멈추므로 눈이 한 곳만 따라가도 이해된다. /story-motion · /scroll-story:motion 요청, "story-stock-v2로", "시선 한 곳만 따라가게", "위아래로 왔다 갔다 안 하게", "story-stock v2로", 주식 보고서 · 개념 설명(컴퓨터 과학 · 데이터 · 운영체제 등)을 읽기 편한 모션 스토리로 만들 때 쓴다. 기술 주제의 위계를 게임처럼은 scroll-story:game, 레포 폴더 설명은 scroll-story:code, v1 결과물 유지 · 수정은 story-stock, 제품 화면 중심 이력은 story-html · story-html-v2, 영상은 motion-show · create-youtube. 로컬에서 연 페이지에서 누른 문장을 더 풀어 달라는 「설명 더하기」 요청(explain.mjs 출력이나 붙여 넣은 글)도 이 스킬이 맡는다.
 ---
 
 # scroll-story:motion — 눈은 한 곳만
@@ -88,7 +88,7 @@ description: 주식 분석 보고서나 어려운 기술 개념을 한국어 쉬
    ```bash
    find dist -type f ! -name "$(basename "$PWD").html" -delete
    ```
-9. **설명 대기.** 작업 폴더에서 `node explain.mjs`를 백그라운드로 띄워요(Bash `run_in_background: true` · `timeout: 7200000`). 결과 보고 끝에 한 줄을 붙여요. 「`dist/<이름>.html`을 파일로 열고 글의 낱말을 누르면, 그 말을 더 풀어 장면으로 붙여요.」 요청이 오면 [references/explain.md](references/explain.md)대로 해요.
+9. **설명 대기.** 작업 폴더에서 `node explain.mjs`를 백그라운드로 띄워요(Bash `run_in_background: true` · `timeout: 7200000`). 결과 보고 끝에 한 줄을 붙여요. 「`dist/<이름>.html`을 파일로 열고 글을 누르면, 그 문장을 더 풀어 바로 뒤 장면으로 붙여요.」 요청이 오면 [references/explain.md](references/explain.md)대로 해요.
 
 ## 장면 작성 나누기 (컨텍스트 아끼기)
 
