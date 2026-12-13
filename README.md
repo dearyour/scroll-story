@@ -6,7 +6,7 @@
 <table>
 <tr>
 <td width="33%" align="center" valign="top"><img src="https://github.com/dearyour/scroll-story/raw/media/motion-desktop.gif" alt="/story-motion: 큰 파일이 패킷으로 부서져 라우터 그물을 타고 서버로 흘러가는 장면" width="100%"><br><code>/story-motion</code><br>개념 · 보고서 → 모션그래픽</td>
-<td width="33%" align="center" valign="top"><img src="https://github.com/dearyour/scroll-story/raw/media/game-desktop.gif" alt="/story-game: 주 데이터베이스가 무너지고 복제본과 백업이 막아 최종 보스 클리어가 뜨는 장면" width="100%"><br><code>/story-game</code><br>기술 주제의 위계 → 방어전 게임</td>
+<td width="33%" align="center" valign="top"><img src="https://github.com/dearyour/scroll-story/raw/media/game-desktop.gif" alt="/story-game: 주 데이터베이스가 무너지고 복제본과 백업이 막아 최종 보스 클리어가 뜨는 장면" width="100%"><br><code>/story-game</code><br>기술 주제 → 게임 화면 구조도</td>
 <td width="33%" align="center" valign="top"><img src="https://github.com/dearyour/scroll-story/raw/media/code-desktop.gif" alt="/story-code: 요청이 폴더 층을 따라 내려가고 의존성 알약이 이어지는 장면" width="100%"><br><code>/story-code</code><br>레포 폴더 → 한 층씩 내려가기</td>
 </tr>
 </table>
