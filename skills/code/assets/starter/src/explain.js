@@ -49,6 +49,9 @@
 .xp-card.is-done .xp-dot { animation: none; background: #7ee2a8; }
 @keyframes xpPulse { 70% { box-shadow: 0 0 0 9px rgba(255, 214, 120, 0); } 100% { box-shadow: 0 0 0 0 rgba(255, 214, 120, 0); } }
 .xp-time { font: 700 13px/1 ui-monospace, SFMono-Regular, Menlo, monospace; color: #b9b2a5; }
+.xp-stop { margin: 0 0 0 4px; padding: 5px 10px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.22); background: transparent; color: #e9e4da; font: 700 12px/1 var(--sans, system-ui, sans-serif); cursor: pointer; }
+.xp-stop:hover, .xp-stop:focus-visible { border-color: #ff8a7a; color: #ff8a7a; outline: none; }
+.xp-card.is-stop .xp-dot { animation: none; background: #ff8a7a; }
 .xp-quote { margin: 9px 0 11px; padding-left: 10px; border-left: 2px solid rgba(255, 214, 120, 0.5); color: #cfc8bb; font-weight: 600; font-size: 13.5px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .xp-steps { display: flex; gap: 4px; margin: 0; padding: 0; list-style: none; }
 .xp-steps li { flex: 1; padding-top: 7px; border-top: 3px solid rgba(255, 255, 255, 0.12); font-size: 11.5px; font-weight: 700; color: #7d776d; white-space: nowrap; }
@@ -219,22 +222,37 @@
   const two = (n) => String(n).padStart(2, "0");
   const clock = (ms) => `${Math.floor(ms / 60000)}:${two(Math.floor(ms / 1000) % 60)}`;
   let last = {};
+  let lastKey = "";
   function render(status) {
     last = { ...last, ...status };
     const list = load(KEY) || [];
-    if (!list.length) return card.classList.remove("on");
+    if (!list.length) {
+      lastKey = "";
+      return card.classList.remove("on");
+    }
     const cur = list.find((x) => last[x.id]?.state !== "done") || list[list.length - 1];
     const st = last[cur.id] || { state: "new" };
     const queued = list.filter((x) => last[x.id]?.state === "new").length;
     const head =
       st.state === "done"
         ? "다 붙였어요. 그 장면으로 다시 열어요"
-        : st.state === "taken"
-          ? "Claude가 이 문장을 풀어 쓰고 있어요"
-          : "Claude Code에 보냈어요. 곧 시작해요";
+        : st.state === "canceling"
+          ? "그만두는 중이에요. Claude가 지금 단계를 마치면 멈추고 되돌려요"
+          : st.state === "taken"
+            ? "Claude가 이 문장을 풀어 쓰고 있어요"
+            : "Claude Code에 보냈어요. 곧 시작해요";
+    const canStop = st.state === "new" || st.state === "taken";
     const si = STEPS.findIndex(([k]) => k === st.step);
+    const key = [cur.id, st.state, si, st.note, queued].join("|");
+    if (key === lastKey && card.classList.contains("on")) {
+      const tm = card.querySelector(".xp-time");
+      if (tm) tm.textContent = clock(Date.now() - cur.t);
+      return;
+    }
+    lastKey = key;
     card.classList.toggle("is-done", st.state === "done");
-    card.innerHTML = `<p class="xp-head"><i class="xp-dot"></i><b>${head}</b><span class="xp-time">${clock(Date.now() - cur.t)}</span></p>
+    card.classList.toggle("is-stop", st.state === "canceling");
+    card.innerHTML = `<p class="xp-head"><i class="xp-dot"></i><b>${head}</b><span class="xp-time">${clock(Date.now() - cur.t)}</span>${canStop ? `<button type="button" class="xp-stop" data-id="${esc(cur.id)}">그만두기</button>` : ""}</p>
 <p class="xp-quote">${esc(cur.text)}</p>
 <ol class="xp-steps">${STEPS.map(([, label], i) => `<li class="${st.state === "done" || i < si ? "ok" : i === si ? "now" : ""}">${label}</li>`).join("")}</ol>
 <p class="xp-note">${esc([st.note, queued > (st.state === "new" ? 1 : 0) ? `다음 차례 ${queued - (st.state === "new" ? 1 : 0)}건` : ""].filter(Boolean).join(" · "))}</p>`;
@@ -243,6 +261,18 @@
   setInterval(() => {
     if (card.classList.contains("on")) render({});
   }, 1000);
+
+  /* 그만두기: 받기 전이면 바로 사라지고, 작업 중이면 Claude가 다음 단계에서 멈추고 되돌린다. */
+  card.addEventListener("click", async (e) => {
+    const b = e.target.closest(".xp-stop");
+    if (!b) return;
+    b.disabled = true;
+    const srv = await findServer();
+    const r = srv && (await fetch(`http://127.0.0.1:${srv.port}/cancel`, { method: "POST", headers: { "Content-Type": "text/plain;charset=UTF-8" }, body: JSON.stringify({ id: b.dataset.id }) }).then((x) => x.json()).catch(() => null));
+    if (!r?.ok) return show("그만두지 못했어요. Claude Code 창에서 Esc로 멈춰 주세요.", 7000);
+    render({ [b.dataset.id]: { ...last[b.dataset.id], state: r.state } });
+    watch();
+  });
 
   /* 보낸 뒤: 서버에 상태를 묻다가 다 붙이면 그 장면으로 다시 연다. */
   let watching = false;
@@ -257,7 +287,14 @@
         const status = Object.fromEntries(list.map((x) => [x.id, srv.reqs?.[x.id] || { state: "gone" }]));
         render(status);
         const done = list.find((x) => status[x.id].state === "done");
-        const open = list.filter((x) => status[x.id].state === "new" || status[x.id].state === "taken");
+        const open = list.filter((x) => ["new", "taken", "canceling"].includes(status[x.id].state));
+        const stopped = list.filter((x) => status[x.id].state === "canceled");
+        if (stopped.length && !open.length && !done) {
+          save(KEY, null);
+          card.classList.remove("on");
+          show("그만뒀어요. 페이지는 그대로예요.", 5000);
+          break;
+        }
         if (done && !open.length) {
           save(KEY, null);
           save(`${KEY}:landed`, { text: done.text, scene: status[done.id].scene });

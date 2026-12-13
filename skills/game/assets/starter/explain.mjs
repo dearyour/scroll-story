@@ -4,6 +4,8 @@
 //                                                     Claude Code에서는 백그라운드로(run_in_background · timeout 7200000) 띄운다. 110분 뒤 스스로 끝난다.
 //   node explain.mjs note <요청 id> <단계> [말]          지금 하는 일을 페이지에 알린다. 단계: write(글) · draw(장면) · check(검사) · build(빌드)
 //   node explain.mjs --done=<요청 id>:<장면 id>[,…]     다 붙였다고 알리고 다시 기다린다. 페이지가 붙인 장면으로 다시 열린다.
+//                                                     그만두기 요청을 받아 되돌렸으면 장면 id 자리에 - 를 쓴다(--done=r1:-).
+// 페이지의 「그만두기」: Claude가 받기 전이면 요청이 사라지고, 받은 뒤면 다음 note에서 「그만두기」를 알린다(종료 코드 3).
 //   node explain.mjs stop                             서버를 내린다.
 //   node explain.mjs serve                            서버 자체(127.0.0.1:4791~4799). 기다리기가 알아서 띄운다.
 // 서버는 file://로 연 페이지(Origin: null)와 터미널(Origin 없음)의 요청만 받는다. 기다리는 Claude가 없고 하던 일도 없으면 30분 뒤 내려간다.
@@ -13,11 +15,11 @@ import { createServer } from "node:http";
 import { basename, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const V = 2;
+const V = 3;
 const FILE = fileURLToPath(import.meta.url);
 const NAME = basename(dirname(FILE));
 const PORTS = [4791, 4792, 4793, 4794, 4795, 4796, 4797, 4798, 4799];
-const BATCH = 4000; // 요청이 오면 4초 더 받아 한꺼번에 넘긴다(연달아 누른 문장)
+const BATCH = 5000; // 요청이 오면 5초 더 받아 한꺼번에 넘긴다(연달아 누른 문장 · 잘못 눌렀으면 그사이 그만두기)
 const IDLE = 110 * 60 * 1000; // Claude Code 백그라운드 명령은 길어야 2시간
 const STEPS = ["read", "write", "draw", "check", "build"];
 const sleep = (ms) => new Promise((ok) => setTimeout(ok, ms));
@@ -50,6 +52,10 @@ async function findServer() {
 }
 async function ensureServer() {
   let s = await findServer();
+  if (s && (s.v || 0) > V) {
+    console.error(`더 새 explain.mjs(v${s.v})가 떠 있어요. 이 폴더의 explain.mjs를 스킬 출발점의 새 파일로 바꿔요.`);
+    process.exit(1);
+  }
   if (s && s.v !== V) {
     await call(s.port, "/quit", {});
     await sleep(200);
@@ -79,7 +85,7 @@ function serve() {
   let seq = 0;
   const waiting = () => !!waiter || Date.now() - lastWait < 8000;
   // Claude가 받아 가서 아직 끝내지 않은 요청이 있으면 「작업 중」. 받은 지 40분이 넘으면 세션이 끊긴 것으로 보고 치지 않는다.
-  const busy = () => [...reqs.values()].some((r) => r.state === "new" || (r.state === "taken" && Date.now() - r.since < 40 * 60e3));
+  const busy = () => [...reqs.values()].some((r) => r.state === "new" || (["taken", "canceling"].includes(r.state) && Date.now() - r.since < 40 * 60e3));
   const fresh = () => [...reqs.values()].filter((r) => r.state === "new");
   const reply = (res, code, body) => {
     if (res.writableEnded) return;
@@ -158,6 +164,13 @@ function serve() {
         return reply(res, 400, { error: "JSON이 아니에요" });
       }
       if (req.method !== "POST") return reply(res, 404, { error: "없는 주소예요" });
+      if (url.pathname === "/cancel") {
+        const r = reqs.get(j.id);
+        if (!r) return reply(res, 404, { error: "없는 요청이에요" });
+        if (r.state === "new") r.state = "canceled";
+        else if (r.state === "taken") r.state = "canceling";
+        return reply(res, 200, { ok: true, state: r.state });
+      }
       if (url.pathname === "/explain") {
         if (j.name !== NAME) return reply(res, 409, { error: "다른 이야기의 요청이에요" });
         // 기다리는 Claude가 없고 하던 일도 없으면 받지 않는다(페이지가 요청 글을 복사해 준다).
@@ -183,6 +196,7 @@ function serve() {
       if (url.pathname === "/note") {
         const r = reqs.get(j.id);
         if (!r) return reply(res, 404, { error: `없는 요청 ${j.id}` });
+        if (r.state === "canceling" || r.state === "canceled") return reply(res, 200, { ok: true, cancel: true });
         if (STEPS.includes(j.step)) r.step = j.step;
         r.note = clean(j.note, 80);
         return reply(res, 200, { ok: true });
@@ -190,7 +204,8 @@ function serve() {
       if (url.pathname === "/done") {
         for (const [id, scene] of Object.entries(j.done || {})) {
           const r = reqs.get(id);
-          if (r && /^[\w-]{1,40}$/.test(scene)) Object.assign(r, { state: "done", done: scene, step: "build" });
+          if (r && scene === "-") r.state = "canceled";
+          else if (r && /^[\w-]{1,40}$/.test(scene)) Object.assign(r, { state: "done", done: scene, step: "build" });
         }
         return reply(res, 200, { ok: true });
       }
@@ -225,6 +240,10 @@ else if (cmd === "stop") {
   const [, , , id, step, ...rest] = process.argv;
   const s = await findServer();
   const j = s && (await call(s.port, "/note", { id, step, note: rest.join(" ") }));
+  if (j?.cancel) {
+    console.log(`그만두기 요청이 왔어요(${id}). 여기서 멈추고, 이 요청으로 더한 것(장면 파일 · 노트 블록)을 지운 뒤 다시 빌드하고 node explain.mjs --done=${id}:- 를 백그라운드로 띄워요.`);
+    process.exit(3);
+  }
   console.log(j?.ok ? `알렸어요 · ${id} · ${step}` : `알리지 못했어요(${j?.error || "서버 없음"})`);
 } else {
   let s = await ensureServer();
