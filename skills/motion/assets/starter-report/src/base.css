@@ -76,3 +76,10 @@ code { font: 500 0.88em/1 var(--mono); background: rgba(243, 239, 228, 0.08); bo
 @media (max-width: 420px) {
   .brand span, .brand b:last-child { display: none; }
 }
+
+/* 모바일 빼기(<html data-mobile="off">): 좁은 화면은 안내로 덮는다. boot.js가 .desk-only를 붙인다. */
+.desk-only { display: none; }
+@media (max-width: 819px) {
+  .desk-only { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; padding: 32px; background: var(--bg); }
+  .desk-only p { margin: 0; font: 700 20px/1.6 var(--sans); color: var(--ink); text-align: center; text-wrap: balance; }
+}

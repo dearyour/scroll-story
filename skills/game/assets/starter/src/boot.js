@@ -8,6 +8,10 @@ const CHAPTERS = [
 const host = $("#scenes");
 const total = SCENES.length + CHAPTERS.length;
 const two = (n) => String(n).padStart(2, "0");
+// 모바일 빼기: page.html이 <html data-mobile="off">면 휴대폰 배치를 만들지 않은 이야기다. 좁은 화면에도 데스크톱 그림을 쓰고
+// 「큰 화면에서 열어 주세요」 안내로 덮는다(base.css .desk-only).
+const DESK_ONLY = document.documentElement.dataset.mobile === "off";
+if (DESK_ONLY) document.body.insertAdjacentHTML("beforeend", `<div class="desk-only" role="note"><p>이 이야기는 큰 화면에 맞춰 만들었어요.<br>컴퓨터에서 열어 주세요.</p></div>`);
 
 /* ── 시선 한 점(v2) ──
    사람의 시선은 한 번에 한 곳만 본다. 그래서 글과 그림이 같은 곳을, 다른 때에 쓴다.
@@ -269,7 +273,7 @@ SCENES.forEach((def, idx) => {
     const dpr = Math.min(2, devicePixelRatio || 1);
     cv.width = Math.round(W * dpr);
     cv.height = Math.round(H * dpr);
-    g.m = W < 820;
+    g.m = W < 820 && !DESK_ONLY;
     const [bw, bh, kmax] = g.m ? STAGE.mob : STAGE.desk;
     g.k = clamp(Math.min(W / bw, H / bh), 1, kmax);
     g.W = W / g.k;
