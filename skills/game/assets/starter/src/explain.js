@@ -39,9 +39,9 @@
 .xp-box { position: fixed; z-index: 60; pointer-events: none; border: 1.5px dashed rgba(255, 214, 120, 0.75); border-radius: 14px; background: rgba(255, 214, 120, 0.05); opacity: 0; transition: opacity 0.15s; }
 .xp-chip { position: fixed; z-index: 62; display: none; align-items: center; gap: 8px; margin: 0; padding: 10px 16px; border-radius: 999px; border: 1px solid rgba(255, 214, 120, 0.6); background: rgba(12, 12, 14, 0.97); color: #ffd678; font: 800 15px/1.3 var(--sans, system-ui, sans-serif); box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55); cursor: pointer; }
 .xp-chip:hover, .xp-chip:focus-visible { border-color: #ffd678; background: rgba(40, 32, 14, 0.97); outline: none; }
-.xp-pill { position: fixed; z-index: 61; left: 16px; bottom: 16px; max-width: min(560px, calc(100vw - 32px)); padding: 11px 15px; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.14); background: rgba(12, 12, 14, 0.95); color: #e9e4da; font: 600 14px/1.5 var(--sans, system-ui, sans-serif); white-space: pre-line; pointer-events: none; opacity: 0; transform: translateY(8px); transition: opacity 0.2s, transform 0.2s; }
+.xp-pill { position: fixed; z-index: 61; right: 132px; bottom: 16px; max-width: min(560px, calc(100vw - 32px)); padding: 11px 15px; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.14); background: rgba(12, 12, 14, 0.95); color: #e9e4da; font: 600 14px/1.5 var(--sans, system-ui, sans-serif); white-space: pre-line; pointer-events: none; opacity: 0; transform: translateY(8px); transition: opacity 0.2s, transform 0.2s; }
 .xp-pill.on { opacity: 1; transform: none; }
-.xp-card { position: fixed; z-index: 61; left: 16px; bottom: 16px; width: min(420px, calc(100vw - 32px)); padding: 15px 17px 14px; border-radius: 16px; border: 1px solid rgba(255, 214, 120, 0.45); background: rgba(10, 10, 12, 0.96); color: #e9e4da; font: 600 14px/1.5 var(--sans, system-ui, sans-serif); box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6); display: none; }
+.xp-card { position: fixed; z-index: 61; right: 132px; bottom: 16px; width: min(420px, calc(100vw - 32px)); padding: 15px 17px 14px; border-radius: 16px; border: 1px solid rgba(255, 214, 120, 0.45); background: rgba(10, 10, 12, 0.96); color: #e9e4da; font: 600 14px/1.5 var(--sans, system-ui, sans-serif); box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6); display: none; }
 .xp-card.on { display: block; }
 .xp-head { display: flex; align-items: center; gap: 9px; margin: 0; font-weight: 800; font-size: 15px; color: #f4efe6; }
 .xp-head b { flex: 1; font-weight: 800; }
@@ -60,6 +60,7 @@
 .xp-note { margin: 9px 0 0; color: #9d968a; font-size: 12.5px; }
 .xp-note:empty { display: none; }
 @media (prefers-reduced-motion: reduce) { .xp-dot { animation: none; } }
+@media (max-width: 819px) { .xp-pill, .xp-card { right: 16px; left: 16px; width: auto; max-width: none; } }
 `;
   document.head.appendChild(style);
   document.documentElement.classList.add("explain-on");
@@ -80,6 +81,7 @@
 
   let pillT = 0;
   const show = (msg, ms = 0) => {
+    pill.style.bottom = card.classList.contains("on") ? `${card.offsetHeight + 28}px` : "16px";
     pill.textContent = msg;
     pill.classList.add("on");
     clearTimeout(pillT);
@@ -115,6 +117,10 @@
     const sec = say.closest("section[id]");
     const text = say.querySelector(".say-plain")?.textContent.replace(/\s+/g, " ").trim() || "";
     if (!sec || !text) return hideChip();
+    if (openReq()) {
+      hideChip();
+      return show(BUSY, 6000);
+    }
     pick = {
       scene: sec.id,
       sceneName: (sec.getAttribute("aria-label") || "").replace(/^\d+\s*/, ""),
@@ -140,6 +146,11 @@
     hideChip();
     if (pick) send(pick);
   });
+
+  /* 한 번에 한 문장만: 앞 요청이 끝나거나 그만둘 때까지 새 요청을 보내지 않는다. */
+  const BUSY = "앞에 보낸 문장을 풀어 쓰는 중이에요.\n다 붙이거나 카드의 「그만두기」로 멈춘 뒤 다시 골라 주세요.";
+  const CLOSED = ["done", "canceled", "gone"];
+  const openReq = () => (load(KEY) || []).find((x) => !CLOSED.includes(last[x.id]?.state));
 
   /* 같은 이야기의 설명 서버 찾기 */
   let port = 0;
@@ -192,17 +203,17 @@
   }
 
   async function send(q) {
+    if (openReq()) return show(BUSY, 6000);
     show("보내는 중이에요…");
     const srv = await findServer();
     if (srv) {
       try {
         const r = await fetch(`http://127.0.0.1:${srv.port}/explain`, { method: "POST", headers: { "Content-Type": "text/plain;charset=UTF-8" }, body: JSON.stringify({ name: CFG.name, ...q }) });
         const j = await r.json();
+        if (r.ok && j.busy) return show(BUSY, 6000);
         if (r.ok && j.ok && j.id) {
           hidePill();
-          const list = load(KEY) || [];
-          list.push({ id: j.id, text: q.text, scene: q.scene, t: Date.now() });
-          save(KEY, list);
+          save(KEY, [{ id: j.id, text: q.text, scene: q.scene, t: Date.now() }]);
           render({ [j.id]: { state: "new", step: "" } });
           watch();
           return;
@@ -230,9 +241,12 @@
       lastKey = "";
       return card.classList.remove("on");
     }
-    const cur = list.find((x) => last[x.id]?.state !== "done") || list[list.length - 1];
+    const cur = list[list.length - 1];
     const st = last[cur.id] || { state: "new" };
-    const queued = list.filter((x) => last[x.id]?.state === "new").length;
+    if (st.state === "canceled" || st.state === "gone") {
+      lastKey = "";
+      return card.classList.remove("on");
+    }
     const head =
       st.state === "done"
         ? "다 붙였어요. 그 장면으로 다시 열어요"
@@ -243,7 +257,7 @@
             : "Claude Code에 보냈어요. 곧 시작해요";
     const canStop = st.state === "new" || st.state === "taken";
     const si = STEPS.findIndex(([k]) => k === st.step);
-    const key = [cur.id, st.state, si, st.note, queued].join("|");
+    const key = [cur.id, st.state, si, st.note].join("|");
     if (key === lastKey && card.classList.contains("on")) {
       const tm = card.querySelector(".xp-time");
       if (tm) tm.textContent = clock(Date.now() - cur.t);
@@ -255,7 +269,7 @@
     card.innerHTML = `<p class="xp-head"><i class="xp-dot"></i><b>${head}</b><span class="xp-time">${clock(Date.now() - cur.t)}</span>${canStop ? `<button type="button" class="xp-stop" data-id="${esc(cur.id)}">그만두기</button>` : ""}</p>
 <p class="xp-quote">${esc(cur.text)}</p>
 <ol class="xp-steps">${STEPS.map(([, label], i) => `<li class="${st.state === "done" || i < si ? "ok" : i === si ? "now" : ""}">${label}</li>`).join("")}</ol>
-<p class="xp-note">${esc([st.note, queued > (st.state === "new" ? 1 : 0) ? `다음 차례 ${queued - (st.state === "new" ? 1 : 0)}건` : ""].filter(Boolean).join(" · "))}</p>`;
+<p class="xp-note">${esc(st.note || "")}</p>`;
     card.classList.add("on");
   }
   setInterval(() => {
