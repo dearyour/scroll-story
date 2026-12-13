@@ -1,6 +1,6 @@
 ---
 name: motion
-description: 주식 분석 보고서나 어려운 기술 개념을 한국어 쉬운 말 스크롤 스토리(단일 HTML)로 만든다. 주장 하나에 화면 전체 Canvas 2D 모션그래픽 장면 하나. v1(story-stock)과 달리 글이 아래 띠에 있지 않고, 그 박자에 봐야 할 그림 바로 옆에 붙는다. 글을 읽는 동안 그림이 멈추므로 눈이 한 곳만 따라가도 이해된다. /story-motion · /scroll-story:motion 요청, "story-stock-v2로", "시선 한 곳만 따라가게", "위아래로 왔다 갔다 안 하게", "story-stock v2로", 주식 보고서 · 개념 설명(컴퓨터 과학 · 데이터 · 운영체제 등)을 읽기 편한 모션 스토리로 만들 때 쓴다. 기술 주제의 위계를 게임처럼은 scroll-story:game, 레포 폴더 설명은 scroll-story:code, v1 결과물 유지 · 수정은 story-stock, 제품 화면 중심 이력은 story-html · story-html-v2, 영상은 motion-show · create-youtube. 로컬에서 연 페이지에서 누른 문장을 더 풀어 달라는 「설명 더하기」 요청(explain.mjs 출력이나 붙여 넣은 글)도 이 스킬이 맡는다.
+description: 주식 분석 보고서나 어려운 기술 개념을 한국어 쉬운 말 스크롤 스토리(단일 HTML)로 만든다. 주장 하나에 화면 전체 Canvas 2D 모션그래픽 장면 하나. v1(story-stock)과 달리 글이 아래 띠에 있지 않고, 그 박자에 봐야 할 그림 바로 옆에 붙는다. 글을 읽는 동안 그림이 멈추므로 눈이 한 곳만 따라가도 이해된다. /story-motion · /scroll-story:motion 요청, "story-stock-v2로", "시선 한 곳만 따라가게", "위아래로 왔다 갔다 안 하게", "story-stock v2로", 주식 보고서 · 개념 설명(컴퓨터 과학 · 데이터 · 운영체제 등)을 읽기 편한 모션 스토리로 만들 때 쓴다. 기술 주제의 위계를 게임처럼은 scroll-story:game, 레포 폴더 설명은 scroll-story:code, v1 결과물 유지 · 수정은 story-stock, 제품 화면 중심 이력은 story-html · story-html-v2, 영상은 motion-show · create-youtube. 로컬에서 연 페이지에서 누른 문장의 「보충 설명」 요청(explain.mjs 출력이나 붙여 넣은 글, 예전 이름 「설명 더하기」)도 이 스킬이 맡는다.
 ---
 
 # scroll-story:motion — 눈은 한 곳만
@@ -19,7 +19,7 @@ description: 주식 분석 보고서나 어려운 기술 개념을 한국어 쉬
 | [references/scenes.md](references/scenes.md) | 주식 보고서일 때만. 장면 레시피 17개 표 |
 | [references/scene-library.js](references/scene-library.js) | 주식 보고서에서 레시피를 가져다 쓸 때만. 60KB라 통째로 읽지 말고, 필요한 장면 id를 grep으로 찾아 그 부분만 읽어요. v1 코드라 `g.mark`가 없어요. 박자마다 pin을 더해요. |
 | [references/tradingagents.md](references/tradingagents.md) | TradingAgents로 보고서를 새로 만들 때만 |
-| [references/explain.md](references/explain.md) | 「설명 더하기」 요청이 왔을 때만. `explain.mjs` 출력이나 사용자가 붙여 넣은 「설명 더하기」 글 |
+| [references/explain.md](references/explain.md) | 「보충 설명」 요청이 왔을 때만. `explain.mjs` 출력이나 사용자가 붙여 넣은 「보충 설명」 글 |
 
 ## 출발점
 
@@ -88,7 +88,7 @@ description: 주식 분석 보고서나 어려운 기술 개념을 한국어 쉬
    ```bash
    find dist -type f ! -name "$(basename "$PWD").html" -delete
    ```
-9. **설명 대기.** 작업 폴더에서 `node explain.mjs`를 백그라운드로 띄워요(Bash `run_in_background: true` · `timeout: 7200000`). 결과 보고 끝에 한 줄을 붙여요. 「`dist/<이름>.html`을 파일로 열고 글을 누르면, 그 문장을 더 풀어 바로 뒤 장면으로 붙여요.」 요청이 오면 [references/explain.md](references/explain.md)대로 해요.
+9. **보충 설명 대기.** 작업 폴더에서 `node explain.mjs`를 백그라운드로 띄워요(Bash `run_in_background: true` · `timeout: 7200000`). 결과 보고 끝에 한 줄을 붙여요. 「`dist/<이름>.html`을 파일로 열고 글을 누르면, 그 문장의 보충 설명을 다음 장에 붙여요.」 요청이 오면 [references/explain.md](references/explain.md)대로 해요.
 
 ## 장면 작성 나누기 (컨텍스트 아끼기)
 
@@ -146,7 +146,7 @@ description: 주식 분석 보고서나 어려운 기술 개념을 한국어 쉬
 | `build.mjs` | 단일 HTML로 묶기. 기본 결과는 `dist/<작업 폴더 이름>.html`. `--scenes=07,08` 그 장면만 · `--out=` 결과 경로 · `--publish=` 복사. 합친 스크립트의 문법을 먼저 검사해요 |
 | `spec.mjs` | 장면 파일의 박자에서 촬영 지점을 만들어 `check-spec.txt`에 적어요(`--end`는 박자 끝만) |
 | `check.mjs` | 화면 검사 + 시선 검사(`_gaze.json`, `GAZE=1` 분홍 표시) |
-| `src/explain.js` · `explain.mjs` | 설명 더하기. dist를 파일로 열었을 때만 켜져요. `--publish` 사본에서는 빠져요([references/explain.md](references/explain.md)) |
+| `src/explain.js` · `explain.mjs` | 보충 설명. dist를 파일로 열었을 때만 켜져요. `--publish` 사본에서는 빠져요([references/explain.md](references/explain.md)) |
 | `CONTRACT.md` | 장면을 나눠 맡길 때 쓰는 계약서(「네트워크」로 채운 예) |
 
 보고서 출발점(`assets/starter-report/`)은 장면이 `src/scenes.js` 한 파일이고, 보고서용 파일이 더 있어요. `export.mjs` · `stock.config.mjs` · `translate.dict.mjs`(번역), `verify-quotes.mjs` · `verify-numbers.mjs`(검증), `src/claims.js` · `src/report.js`(주장 · 원문), `src/chapters/ch-read.*`(원문 부록)예요.

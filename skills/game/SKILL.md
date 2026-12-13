@@ -1,6 +1,6 @@
 ---
 name: game
-description: 어려운 기술 주제(백엔드 · 인프라 · 보안 · 운영체제 · 데이터 · 프론트 성능 등)의 구조도를 게임 화면으로 그린 한국어 스크롤 스토리(단일 HTML)를 만든다. 아이소메트릭 판에 빈 자리만 있다가, 문제가 1단계 → 정예 → 중간 보스 → 최종 보스 순으로 올 때마다 그걸 막는 부품(병력)이 제 줄(전열 · 중열 · 후열 · 본진)에 서고, 끝에는 구조도 한 장이 다 채워진다. 보스 체력 바 · 약점 · 추가 카드 · 대열 패널 · 도장 같은 게임 HUD가 붙고, 글은 그 박자에 볼 그림 옆에 앉아 읽는 동안 그림이 멈춘다(scroll-story:motion 시선 엔진). /story-game · /scroll-story:game 요청, "구조도로", "게임처럼", "게임 UI로", "보스 · 중간 보스 · 위계 · 랭킹 · 대열로 설명해 줘", "방어전처럼", "타워 디펜스처럼", "9시 특가를 버티기처럼", "백엔드 방어전처럼", 개념의 구조 · 위계 · 계층 · 순위 · 강약을 재밌게 보여 달라는 요청에는 반드시 이 스킬을 쓴다. 평범한 개념 설명 · 주식 보고서는 scroll-story:motion, 레포 폴더 설명은 scroll-story:code, 실제로 조작하는 게임을 만드는 일에는 쓰지 않는다. 로컬에서 연 페이지에서 누른 문장을 더 풀어 달라는 「설명 더하기」 요청(explain.mjs 출력이나 붙여 넣은 글)도 이 스킬이 맡는다.
+description: 어려운 기술 주제(백엔드 · 인프라 · 보안 · 운영체제 · 데이터 · 프론트 성능 등)의 구조도를 게임 화면으로 그린 한국어 스크롤 스토리(단일 HTML)를 만든다. 아이소메트릭 판에 빈 자리만 있다가, 문제가 1단계 → 정예 → 중간 보스 → 최종 보스 순으로 올 때마다 그걸 막는 부품(병력)이 제 줄(전열 · 중열 · 후열 · 본진)에 서고, 끝에는 구조도 한 장이 다 채워진다. 보스 체력 바 · 약점 · 추가 카드 · 대열 패널 · 도장 같은 게임 HUD가 붙고, 글은 그 박자에 볼 그림 옆에 앉아 읽는 동안 그림이 멈춘다(scroll-story:motion 시선 엔진). /story-game · /scroll-story:game 요청, "구조도로", "게임처럼", "게임 UI로", "보스 · 중간 보스 · 위계 · 랭킹 · 대열로 설명해 줘", "방어전처럼", "타워 디펜스처럼", "9시 특가를 버티기처럼", "백엔드 방어전처럼", 개념의 구조 · 위계 · 계층 · 순위 · 강약을 재밌게 보여 달라는 요청에는 반드시 이 스킬을 쓴다. 평범한 개념 설명 · 주식 보고서는 scroll-story:motion, 레포 폴더 설명은 scroll-story:code, 실제로 조작하는 게임을 만드는 일에는 쓰지 않는다. 로컬에서 연 페이지에서 누른 문장의 「보충 설명」 요청(explain.mjs 출력이나 붙여 넣은 글, 예전 이름 「설명 더하기」)도 이 스킬이 맡는다.
 ---
 
 # scroll-story:game — 게임 화면으로 그리는 구조도
@@ -23,7 +23,7 @@ motion(scroll-story:motion)과 다른 곳은 그림이에요. 선 도면 대신 
 | [references/kit.md](references/kit.md) | 장면을 쓰기 전에. 전장 · 병력 · 흐름 · HUD 그리기 도구와 새 병력 모델 만드는 법 |
 | [references/gaze.md](references/gaze.md) | 장면을 쓰기 전에. 글 자리 문법 · 글 크기 · 검사 기준. 끝의 「game에서 달라진 것」에 이 스킬만의 방식(모바일 글 띠 등)이 있어요 |
 | [references/writing.md](references/writing.md) | 문장을 쓰기 전에. 말투 규칙 전문과 검사 grep 세 줄 |
-| [references/explain.md](references/explain.md) | 「설명 더하기」 요청이 왔을 때만. `explain.mjs` 출력이나 사용자가 붙여 넣은 「설명 더하기」 글 |
+| [references/explain.md](references/explain.md) | 「보충 설명」 요청이 왔을 때만. `explain.mjs` 출력이나 사용자가 붙여 넣은 「보충 설명」 글 |
 
 출발점은 [assets/starter/](assets/starter/)예요. 통째로 복사해서 세계(자리 · 병력 · 장면 · 글)를 바꿔요. 스킬 안의 starter는 고치지 않아요.
 스타터 장면 파일은 종류별 본보기라, 지금 쓰는 종류의 본보기만 열어요(아래 「작업 순서」 4). 엔진(`engine.js` · `kit.js` · `boot.js`)과 노트에서 만든 `src/data.js`는 열어 볼 필요가 없어요.
@@ -69,7 +69,7 @@ motion(scroll-story:motion)과 다른 곳은 그림이에요. 선 도면 대신 
    ```bash
    find dist -type f ! -name "$(basename "$PWD").html" -delete
    ```
-8. **설명 대기.** 작업 폴더에서 `node explain.mjs`를 백그라운드로 띄워요(Bash `run_in_background: true` · `timeout: 7200000`). 결과 보고 끝에 한 줄을 붙여요. 「`dist/<이름>.html`을 파일로 열고 글을 누르면, 그 문장을 더 풀어 바로 뒤 장면으로 붙여요.」 요청이 오면 [references/explain.md](references/explain.md)대로 해요.
+8. **보충 설명 대기.** 작업 폴더에서 `node explain.mjs`를 백그라운드로 띄워요(Bash `run_in_background: true` · `timeout: 7200000`). 결과 보고 끝에 한 줄을 붙여요. 「`dist/<이름>.html`을 파일로 열고 글을 누르면, 그 문장의 보충 설명을 다음 장에 붙여요.」 요청이 오면 [references/explain.md](references/explain.md)대로 해요.
 
 장면 수는 15 ~ 20개가 알맞아요. 사고 하나에 장면 하나, 박자 3 ~ 5개. 장면 길이 `len`은 박자 2개 240 · 3개 300 · 4개 400 · 5개 460쯤이에요.
 

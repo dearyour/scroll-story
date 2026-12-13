@@ -1,7 +1,7 @@
-/* 로컬 설명 더하기 — dist HTML을 파일(file://)로 열었을 때만 켜진다.
+/* 로컬 보충 설명 — dist HTML을 파일(file://)로 열었을 때만 켜진다.
    배포한 페이지(http · https)와 브라우저 검사(navigator.webdriver)에서는 아무것도 하지 않고, build.mjs --publish 사본에서는 통째로 빠진다.
-   글(한 박자 문장)을 누르면 「이 문장 더 풀어 주세요」 칩이 뜬다. 칩을 누르면
-   1) 같은 작업 폴더의 설명 서버(node explain.mjs, 127.0.0.1:4791~4799)에 Claude가 기다리고 있으면 그리로 보낸다.
+   글(한 박자 문장)을 누르면 「보충 설명 받기」 칩이 뜬다. 칩을 누르면
+   1) 같은 작업 폴더의 보충 설명 서버(node explain.mjs, 127.0.0.1:4791~4799)에 Claude가 기다리고 있으면 그리로 보낸다.
       Claude가 그 문장을 다시 풀어 주는 장면을 바로 뒤에 끼우는 동안, 아래 진행 카드에 흐른 시간과 지금 단계
       (요청 받음 · 글 쓰기 · 장면 그리기 · 검사 · 빌드)를 보여 준다. 다 붙이면 그 장면으로 다시 열린다.
    2) 기다리는 Claude가 없으면 요청 글을 클립보드에 복사한다. Claude Code 창에 붙여 넣으면 같은 일을 한다. */
@@ -70,7 +70,7 @@
   const chip = document.createElement("button");
   chip.type = "button";
   chip.className = "xp-chip";
-  chip.textContent = "이 문장 더 풀어 주세요";
+  chip.textContent = "보충 설명 받기";
   const pill = document.createElement("div");
   pill.className = "xp-pill";
   pill.setAttribute("role", "status");
@@ -148,11 +148,11 @@
   });
 
   /* 한 번에 한 문장만: 앞 요청이 끝나거나 그만둘 때까지 새 요청을 보내지 않는다. */
-  const BUSY = "앞에 보낸 문장을 풀어 쓰는 중이에요.\n다 붙이거나 카드의 「그만두기」로 멈춘 뒤 다시 골라 주세요.";
+  const BUSY = "앞에 보낸 문장의 보충 설명을 쓰는 중이에요.\n다 붙이거나 카드의 「그만두기」로 멈춘 뒤 다시 골라 주세요.";
   const CLOSED = ["done", "canceled", "gone"];
   const openReq = () => (load(KEY) || []).find((x) => !CLOSED.includes(last[x.id]?.state));
 
-  /* 같은 이야기의 설명 서버 찾기 */
+  /* 같은 이야기의 보충 설명 서버 찾기 */
   let port = 0;
   async function ping(p) {
     const ac = new AbortController();
@@ -178,10 +178,10 @@
 
   const promptText = (q) =>
     [
-      `/${CFG.skill} 설명 더하기`,
+      `/${CFG.skill} 보충 설명`,
       `이야기: ${CFG.name} (dist 폴더의 HTML)`,
       `장면: ${q.scene} ${q.sceneName} · ${q.beat + 1}번째 박자`,
-      `더 풀어 줄 문장: ${q.text}`,
+      `보충 설명할 문장: ${q.text}`,
     ].join("\n");
   async function copy(s) {
     try {
@@ -223,7 +223,7 @@
     const ok = await copy(promptText(q));
     show(
       ok
-        ? "Claude Code가 지금 기다리고 있지 않아요.\n요청 글을 복사했어요. Claude Code 창에 붙여 넣으면 이 문장을 풀어 붙여요."
+        ? "Claude Code가 지금 기다리고 있지 않아요.\n요청 글을 복사했어요. Claude Code 창에 붙여 넣으면 보충 설명을 붙여요."
         : `복사하지 못했어요. Claude Code에 이렇게 적어 주세요.\n${promptText(q)}`,
       10000,
     );
@@ -253,7 +253,7 @@
         : st.state === "canceling"
           ? "그만두는 중이에요. Claude가 지금 단계를 마치면 멈추고 되돌려요"
           : st.state === "taken"
-            ? "Claude가 이 문장을 풀어 쓰고 있어요"
+            ? "Claude가 보충 설명을 쓰고 있어요"
             : "Claude Code에 보냈어요. 곧 시작해요";
     const canStop = st.state === "new" || st.state === "taken";
     const si = STEPS.findIndex(([k]) => k === st.step);
@@ -320,7 +320,7 @@
         if (!open.length && !done) {
           save(KEY, null);
           card.classList.remove("on");
-          show("요청이 사라졌어요(설명 서버가 다시 떴어요). 다시 눌러 주세요.", 7000);
+          show("요청이 사라졌어요(보충 설명 서버가 다시 떴어요). 다시 눌러 주세요.", 7000);
           break;
         }
       } else if (list.every((x) => Date.now() - x.t > 3 * 3600e3)) {
@@ -343,7 +343,7 @@
       if (s) scrollTo({ top: s.top + 2, behavior: "auto" });
       if (landed) {
         const n = Engine.scenes.findIndex((x) => x.id === landed.scene) + 1;
-        return show(`${n ? `${n}장에` : "바로 뒤에"} 이 문장을 풀어 붙였어요. 뒤 장면은 한 장씩 밀렸어요.\n「${landed.text}」`, 8000);
+        return show(`${n ? `${n}장에` : "바로 뒤에"} 보충 설명을 붙였어요. 뒤 장면은 한 장씩 밀렸어요.\n「${landed.text}」`, 8000);
       }
       if (load(KEY)) return watch();
       if (load(`${KEY}:hinted`)) return;
@@ -351,8 +351,8 @@
       const srv = await findServer();
       show(
         srv?.waiting
-          ? "파일로 열어서 설명 더하기가 켜져 있어요.\n글을 누르면 Claude가 그 문장을 더 풀어 장면으로 붙여요."
-          : "파일로 열어서 설명 더하기가 켜져 있어요.\n글을 누르면 그 문장을 더 풀어 달라는 요청이 복사돼요.",
+          ? "파일로 열어서 보충 설명을 받을 수 있어요.\n글을 누르면 Claude가 그 문장의 보충 설명을 다음 장에 붙여요."
+          : "파일로 열어서 보충 설명을 받을 수 있어요.\n글을 누르면 보충 설명 요청 글이 복사돼요.",
         7000,
       );
     }, 150),

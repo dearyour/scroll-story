@@ -3,7 +3,7 @@
 //   node build.mjs --only=ch-hero,ch-end    → only those chapters (their sections stay, others drop)
 //   node build.mjs --out=dist/hero.html     → custom output path (relative to this folder)
 //   node build.mjs --publish=<path.html>    → also copy the result there (any static folder of any site), without src/explain.js
-//   node build.mjs --no-explain             → leave out src/explain.js (local "설명 더하기", on only when dist is opened as file://)
+//   node build.mjs --no-explain             → leave out src/explain.js (local "보충 설명", on only when dist is opened as file://)
 // Chapter order and module names come from the <!--ch-x--> markers in src/page.html:
 // ch-foo-bar → src/chapters/ch-foo-bar.js defining `const ChFooBar = (() => …)()` and an optional
 // src/chapters/ch-foo-bar.css that styles only `#ch-foo-bar`. Files starting with "_" are never built.
@@ -14,7 +14,7 @@ import { basename, dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const dir = dirname(fileURLToPath(import.meta.url));
-// 로컬 설명 더하기(src/explain.js + explain.mjs): dist를 파일로 열었을 때만 켜진다. --publish 사본에는 넣지 않는다.
+// 로컬 보충 설명(src/explain.js + explain.mjs): dist를 파일로 열었을 때만 켜진다. --publish 사본에는 넣지 않는다.
 const SKILL = "scroll-story:motion";
 const explain = !process.argv.includes("--no-explain") && existsSync(join(dir, "src/explain.js"));
 const read = (p) => readFileSync(join(dir, p), "utf8");
@@ -71,7 +71,7 @@ const target = arg("publish");
 if (process.argv.includes("--publish")) throw new Error("--publish needs a path: --publish=<file.html>");
 if (target) {
   mkdirSync(dirname(resolve(target)), { recursive: true });
-  // 배포 사본에는 로컬 설명 더하기를 넣지 않는다(파일로 열 때만 켜지지만 코드째 뺀다).
+  // 배포 사본에는 로컬 보충 설명를 넣지 않는다(파일로 열 때만 켜지지만 코드째 뺀다).
   writeFileSync(resolve(target), html.replace(/\/\* ── explain\.js ── \*\/[\s\S]*?\/\* ── \/explain\.js ── \*\/\n?/, ""));
   console.log("published →", resolve(target));
 }
