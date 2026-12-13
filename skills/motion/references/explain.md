@@ -49,6 +49,14 @@
 
 Claude가 일하는 동안 다른 문장을 누르면 서버가 줄 세워 둬요. 6번에서 다시 기다리면 바로 다음 요청이 와요.
 
+## 예전에 만든 이야기에 넣기
+
+0.5.0 전에 만든 작업 폴더에는 이 기능이 없어요. 「이 이야기에 설명 더하기 넣어 줘」 같은 요청이 오면 작업 폴더에서 이렇게 해요.
+
+1. 스킬의 `assets/starter(개념 설명) 또는 assets/starter-report(보고서)`에서 `src/explain.js`와 `explain.mjs`를 작업 폴더의 같은 자리에 복사해요.
+2. 작업 폴더의 `build.mjs`에 `explain`이 없으면, 스킬 출발점의 `build.mjs`에서 `explain`이 들어간 세 곳만 옮겨요. `SKILL` · `explain` 상수, `boot` 다음의 `explain` 조각, `--publish` 사본에서 `explain.js` 덩어리를 빼는 줄이에요. 결과 파일 이름(`dist/index.html` 같은 것) 등 다른 차이는 그대로 둬요.
+3. `node build.mjs`로 다시 빌드하고 `node explain.mjs`를 백그라운드로 띄워요. 배포한 사본은 건드리지 않아요.
+
 ## 출발점별 자리
 
 | 출발점 | 글 | 장면 |
